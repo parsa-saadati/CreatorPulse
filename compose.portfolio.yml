@@ -1,0 +1,18 @@
+# Only used with a unique, disposable Compose project by frontend/portfolio/run.mjs.
+services:
+  db:
+    ports: !reset []
+    volumes: !override
+      - type: tmpfs
+        target: /var/lib/postgresql/data
+  backend:
+    image: creatorpulse-p01-build-backend
+    ports: !reset []
+    environment:
+      APP_ENV: development
+      JWT_SECRET: ""
+      DEMO_ENABLED: "false"
+      ALLOWED_ORIGINS: http://127.0.0.1:33622
+  frontend:
+    image: creatorpulse-p01-build-frontend
+    ports: !override ["127.0.0.1:33622:3000"]

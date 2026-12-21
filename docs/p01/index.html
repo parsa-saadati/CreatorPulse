@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>دو ویدیو، بودجهٔ یک تأیید | CreatorPulse</title>
+    <style>
+      @font-face {
+        font-family: V;
+        src: url(../p04/vazirmatn.woff2);
+      }
+
+      @font-face {
+        font-family: L;
+        src: url(../p04/manrope.woff2);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --ink: #123735;
+        --pine: #09584f;
+        --sub: #476765;
+        --line: #d5e4df;
+        --paper: #f4f8f6;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        font:
+          16px/1.85 V,
+          L,
+          Tahoma,
+          sans-serif;
+      }
+      main {
+        width: min(1120px, 93%);
+        margin: auto;
+      }
+      header,
+      nav,
+      .actions,
+      .name,
+      .meta,
+      .choice,
+      summary,
+      .line,
+      footer {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      header,
+      summary,
+      .line,
+      footer {
+        justify-content: space-between;
+      }
+      header {
+        height: 88px;
+        border-bottom: 1px solid var(--line);
+      }
+      .name {
+        font:
+          800 22px L,
+          sans-serif;
+        letter-spacing: -0.8px;
+        gap: 9px;
+      }
+      .meta,
+      footer,
+      small {
+        font-size: 14px;
+        color: var(--sub);
+      }
+      .meta:before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #df6b37;
+      }
+      button,
+      a,
+      summary {
+        font: inherit;
+        cursor: pointer;
+        color: var(--pine);
+      }
+      button {
+        border: none;
+        background: none;
+        padding: 0;
+        min-height: 44px;
+      }
+      a {
+        text-underline-offset: 5px;
+      }
+      :focus-visible {
+        outline: 3px solid #ca571b;
+        outline-offset: 3px;
+      }
+      nav {
+        margin: 22px auto;
+        gap: 6px;
+      }
+      nav button {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        border-radius: 10px;
+        font-weight: 600;
+        color: var(--sub);
+      }
+      nav b {
+        border-radius: 50%;
+        width: 26px;
+        height: 26px;
+        line-height: 26px;
+        background: #dfece7;
+      }
+      nav button[aria-current] {
+        background: #d9ede6;
+        color: var(--pine);
+      }
+      nav button[aria-current] b,
+      .primary,
+      .choice [aria-pressed="true"] {
+        background: var(--pine);
+        color: white;
+      }
+      nav button:hover,
+      .choice button[aria-pressed="false"]:hover,
+      #prev:hover {
+        background: #e5f1ed;
+      }
+      article {
+        display: grid;
+        grid-template-columns: 46% 54%;
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        overflow: hidden;
+      }
+      .copy {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: clamp(24px, 3.2vw, 48px);
+      }
+      .eyebrow {
+        font-size: 14px;
+        color: var(--pine);
+        font-weight: 600;
+      }
+      h1 {
+        font:
+          850 clamp(28px, 3vw, 42px)/1.4 M,
+          V,
+          Tahoma;
+        margin: 12px 0;
+      }
+      p {
+        margin: 0 0 18px;
+        color: var(--sub);
+        font-size: 17px;
+      }
+      .actions {
+        margin-top: 25px;
+      }
+      .primary {
+        border-radius: 12px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 22px;
+        padding: 12px 22px;
+        font-weight: 650;
+      }
+      .primary:hover {
+        background: #073e38;
+      }
+      #prev {
+        padding: 5px 16px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+      }
+      .line {
+        border-top: 1px solid var(--line);
+        padding: 10px 0;
+      }
+      bdi,
+      [dir="ltr"] {
+        font-family: L, Arial, sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      .line bdi {
+        font-size: 19px;
+        color: var(--pine);
+        font-weight: 800;
+      }
+      .choice {
+        padding: 4px;
+        background: var(--paper);
+        border-radius: 12px;
+        gap: 4px;
+        margin-bottom: 12px;
+      }
+      .choice button {
+        flex: 1;
+        border-radius: 9px;
+        font-weight: 600;
+      }
+      figure {
+        background: #0b453e;
+        position: relative;
+        min-height: 484px;
+        margin: 0;
+        isolation: isolate;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+      }
+      .art {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        inset: 0;
+        z-index: -1;
+      }
+      #cover {
+        width: min(84%, 430px);
+        text-align: center;
+        align-self: start;
+        margin-top: 52px;
+        color: #0c4038;
+      }
+      #cover strong {
+        display: block;
+        font:
+          800 clamp(56px, 6vw, 78px)/1.15 L,
+          Arial;
+        letter-spacing: -3px;
+      }
+      #cover span {
+        font-weight: 650;
+      }
+      .takes {
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 14px;
+        position: absolute;
+        bottom: 40px;
+        width: min(84%, 430px);
+      }
+      .take {
+        flex: 1;
+        background: #fbfffd;
+        text-align: right;
+        padding: 16px 20px;
+        border-radius: 16px;
+        color: var(--ink);
+        box-shadow: 0 8px 26px #00292025;
+      }
+      .take b {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 15px;
+      }
+      .take small {
+        font-family: V, Tahoma, sans-serif;
+      }
+      .take b:before {
+        content: "";
+        border-block: 6px solid transparent;
+        border-left: 9px solid #e3763b;
+      }
+      .take bdi {
+        display: block;
+        font-weight: 800;
+        font-size: 26px;
+      }
+      #capture {
+        max-width: 90%;
+        padding: 20px 0;
+      }
+      #capture img {
+        display: block;
+        max-height: 430px;
+        max-width: 100%;
+        margin: auto;
+        border-radius: 14px;
+        box-shadow: 0 12px 30px #00292040;
+        cursor: zoom-in;
+      }
+      #caption {
+        display: block;
+        color: white;
+        text-shadow: 0 1px 5px #002920;
+        margin-top: 10px;
+        font-size: 14px;
+      }
+      details {
+        margin-top: 20px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 12px 22px;
+        background: #fff;
+      }
+      summary {
+        list-style: none;
+        font-weight: 650;
+        min-height: 40px;
+      }
+      summary::after {
+        content: "+";
+        font: 24px Arial;
+      }
+      details[open] summary::after {
+        content: "−";
+      }
+      details p {
+        font-size: 15px;
+        margin: 14px 0;
+      }
+      table {
+        width: 100%;
+        font-size: 15px;
+        border-collapse: collapse;
+        text-align: right;
+      }
+      td,
+      th {
+        border-top: 1px solid var(--line);
+        padding: 9px 5px;
+      }
+      th {
+        color: var(--sub);
+      }
+      footer {
+        margin: 20px 0 36px;
+        flex-wrap: wrap;
+      }
+      dialog {
+        background: transparent;
+        padding: 0;
+        border: 0;
+        max-height: 94dvh;
+        max-width: 95vw;
+      }
+      dialog::backdrop {
+        background: #042c29cc;
+      }
+      dialog img {
+        max-width: 100%;
+        display: block;
+        border-radius: 18px;
+      }
+      dialog button {
+        position: sticky;
+        top: 0;
+        width: 100%;
+        background: #063b36;
+        color: white;
+        border-radius: 12px;
+        margin-bottom: 6px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (min-width: 861px) {
+        .take {
+          transition: transform 0.3s;
+        }
+        .takes:hover .take {
+          transform: translateY(-3px);
+        }
+      }
+      @media (max-width: 860px) {
+        main {
+          max-width: 620px;
+        }
+        article {
+          display: block;
+        }
+        figure {
+          min-height: 400px;
+        }
+        #cover {
+          margin-top: 32px;
+        }
+        .takes {
+          bottom: 26px;
+        }
+        nav {
+          margin: 13px 0;
+        }
+        nav button {
+          gap: 4px;
+          font-size: 14px;
+          flex-direction: column;
+          padding: 6px 0;
+        }
+        header {
+          height: 68px;
+        }
+        .name {
+          font-size: 18px;
+        }
+        .meta {
+          font-size: 12px;
+          gap: 6px;
+        }
+        .copy {
+          padding: 22px;
+        }
+        p {
+          font-size: 16px;
+          margin-bottom: 12px;
+        }
+        .actions {
+          margin-top: 16px;
+        }
+        h1 {
+          margin: 6px 0;
+        }
+        .take {
+          padding: 12px;
+        }
+        .take bdi {
+          font-size: 21px;
+        }
+        details {
+          padding: 10px 12px;
+        }
+        summary {
+          font-size: 14px;
+        }
+        table {
+          font-size: 13px;
+        }
+        td,
+        th {
+          padding: 7px 2px;
+        }
+        .primary {
+          flex: 1;
+          gap: 8px;
+          padding: 10px;
+          font-size: 15px;
+        }
+      }
+      @media (max-width: 440px) {
+        .meta:before,
+        nav b {
+          display: none;
+        }
+        nav button {
+          font-size: 13px;
+        }
+        .takes {
+          width: 90%;
+          gap: 8px;
+        }
+        .name {
+          font-size: 16px;
+        }
+        .name svg {
+          width: 26px;
+        }
+        .take small {
+          font-size: 12px;
+        }
+        .copy {
+          padding: 18px;
+        }
+        footer {
+          font-size: 13px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="meta">بازپخش اجرای محلی</div>
+        <div class="name" dir="ltr">
+          <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+            <rect width="34" height="34" rx="10" fill="#09584f" />
+            <path
+              d="M7 15v4m5-9v14m5-18v22m5-16v10"
+              stroke="#fff"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+            <circle cx="27" cy="17" r="2" fill="#ff985a" /></svg
+          >CreatorPulse
+        </div>
+      </header>
+      <nav aria-label="مراحل بازپخش">
+        <button><b>۱</b>کمپین</button><button><b>۲</b>برآورد</button
+        ><button><b>۳</b>بررسی برند</button><button><b>۴</b>تسویه</button>
+      </nav>
+      <article>
+        <section class="copy">
+          <div aria-live="polite">
+            <div class="eyebrow" id="eyebrow"></div>
+            <h1></h1>
+            <p id="story"></p>
+          </div>
+          <div
+            class="choice"
+            id="views"
+            role="group"
+            aria-label="بازدید اعلامی"
+            hidden
+          >
+            <button>۹۹۹</button><button>۱٬۰۰۰</button><button>۲٬۵۰۰</button>
+          </div>
+          <div
+            class="choice"
+            id="reviews"
+            role="group"
+            aria-label="تصویر بررسی"
+            hidden
+          >
+            <button>پیش از تأیید</button><button>پس از رقابت</button>
+          </div>
+          <div aria-live="polite" id="lines"></div>
+          <div class="actions">
+            <button id="next" class="primary">
+              <span></span
+              ><svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path d="M20 12H4m7-7-7 7 7 7" />
+              </svg></button
+            ><button id="prev">قبلی</button>
+          </div>
+        </section>
+        <figure>
+          <svg
+            class="art"
+            viewBox="0 0 600 520"
+            preserveAspectRatio="xMidYMid slice"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="sky" x2="0" y2="1">
+                <stop stop-color="#b9ded5" />
+                <stop offset=".48" stop-color="#f8e6c6" />
+              </linearGradient>
+              <path
+                id="pine"
+                d="M0 0l-10 22h5l-11 20h8l-13 22h42L8 42h8L5 22h5z"
+              />
+              <g id="trees">
+                <use href="#pine" y="12" />
+                <use href="#pine" x="30" />
+                <use href="#pine" x="60" y="20" />
+                <use href="#pine" x="86" y="7" />
+              </g>
+            </defs>
+            <rect width="600" height="520" fill="url(#sky)" />
+            <circle cx="467" cy="152" r="44" fill="#fff5ce" />
+            <path
+              d="M460 69q9-2 14 5q5-7 13-6m-50 17q8-2 12 4q4-6 10-5"
+              stroke="#29594d"
+              stroke-width="3"
+              fill="none"
+            />
+            <path
+              d="M0 118l110 83 63-32 78 57 142-72 74 51 84-59 49 40V520H0"
+              fill="#96bbae"
+            />
+            <path
+              d="M0 220l103-64 176 122 73-36 66 8 182-103V520H0"
+              fill="#649b8d"
+            />
+            <path d="M0 170Q174 275 290 290T600 206V520H0" fill="#327567" />
+            <path d="M0 340Q187 303 322 288T600 214V520H0" fill="#195e54" />
+            <g fill="#0b453e">
+              <use href="#trees" transform="translate(-8 195) scale(1.7)" />
+              <use href="#trees" transform="translate(145 266) scale(1.14)" />
+              <use href="#trees" transform="translate(243 296) scale(.8)" />
+              <use href="#trees" transform="translate(319 275)" />
+              <use href="#trees" transform="translate(410 229) scale(1.45)" />
+              <use href="#trees" transform="translate(545 165) scale(2)" />
+              <path d="M0 292Q272 386 600 268V520H0" />
+            </g>
+          </svg>
+          <div id="cover">
+            <span>ماندهٔ بودجهٔ کمپین</span><strong dir="ltr"></strong>
+            <div class="takes" dir="ltr"></div>
+          </div>
+          <button id="capture" hidden aria-haspopup="dialog">
+            <img alt="" /><span id="caption"></span>
+          </button>
+        </figure>
+      </article>
+      <details>
+        <summary>نتیجهٔ سه اجرای مستقل و کد آزمون</summary>
+        <p>
+          در هر اجرا دو درخواست هم‌زمان در PostgreSQL منتظر قفل بودند. ترتیب
+          گرفتن قفل می‌تواند تغییر کند. هر بار یک تأیید موفق و یک پاسخ کمبود
+          بودجه ثبت شد. تکرار تأیید موفق و ثبت دوبارهٔ پرداخت مبلغ را تغییر نداد.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>اجرا</th>
+              <th>تأیید</th>
+              <th>در صف</th>
+              <th>تعهد</th>
+              <th>هزینه</th>
+              <th>مانده</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p>
+          تصاویر از اجرای اول‌اند. حساب‌ها، بازدیدها و نشانی ویدیوها
+          آزمایشی‌اند. هیچ پولی جابه‌جا نشده است.
+        </p>
+        <p>
+          <a href="results.json">خروجی خام</a> ·
+          <a href="../../frontend/portfolio/run.mjs">آزمون مرورگر</a> ·
+          <a href="../../frontend/portfolio/gate.py">کنترل هم‌زمانی</a> ·
+          <a href="../../backend/tests/test_concurrency.py">آزمون بک‌اند</a>
+        </p>
+      </details>
+      <footer>
+        <span>کمپین <bdi>Trail kit</bdi> · دادهٔ آزمایشی</span
+        ><a href="../p03/index.html">دربارهٔ نمونه‌کار</a
+        ><a href="README.md">راهنمای اجرای مجدد</a>
+      </footer>
+    </main>
+    <dialog aria-label="تصویر کامل از برنامه">
+      <button>بستن تصویر</button><img alt="" />
+    </dialog>
+    <script>
+      const proof = {"version":1,"terms":{"budget_cap":"16.25","payout_model":"tiered_cpm","base_rate":"10.00","cpm_rate":"2.50","min_views_threshold":1000},"receipts":[{"run":1,"checkedAt":"2026-12-21T17:13:35.060Z","estimates":{"999":"0.00","1000":"12.50","2500":"16.25"},"startingBudget":"16.25","waitingPostgresSessions":2,"videos":[{"take":"A","http":409,"state":"submitted","error":"insufficient_budget"},{"take":"B","http":200,"state":"approved","error":null}],"payoutCount":1,"pendingBeforePayment":"16.25","spentAfterPayment":"16.25","remaining":"0.00","creatorPaid":"16.25","repeatApprovalUnchanged":true,"repeatPaymentUnchanged":true},{"run":2,"checkedAt":"2026-12-21T17:14:08.197Z","estimates":{"999":"0.00","1000":"12.50","2500":"16.25"},"startingBudget":"16.25","waitingPostgresSessions":2,"videos":[{"take":"A","http":409,"state":"submitted","error":"insufficient_budget"},{"take":"B","http":200,"state":"approved","error":null}],"payoutCount":1,"pendingBeforePayment":"16.25","spentAfterPayment":"16.25","remaining":"0.00","creatorPaid":"16.25","repeatApprovalUnchanged":true,"repeatPaymentUnchanged":true},{"run":3,"checkedAt":"2026-12-21T17:14:43.362Z","estimates":{"999":"0.00","1000":"12.50","2500":"16.25"},"startingBudget":"16.25","waitingPostgresSessions":2,"videos":[{"take":"A","http":409,"state":"submitted","error":"insufficient_budget"},{"take":"B","http":200,"state":"approved","error":null}],"payoutCount":1,"pendingBeforePayment":"16.25","spentAfterPayment":"16.25","remaining":"0.00","creatorPaid":"16.25","repeatApprovalUnchanged":true,"repeatPaymentUnchanged":true}]};
+      const first = proof.receipts[0];
+      const $ = (q) => document.querySelector(q);
+      const tabs = [...document.querySelectorAll("nav button")];
+      const selected = (container, idx) =>
+        [...$(container).children].forEach((el, i) =>
+          el.setAttribute("aria-pressed", String(i === idx)),
+        );
+      const money = (value) => "$" + value;
+      const fa = (n) => n.toLocaleString("fa-IR");
+      function line(label, text) {
+        const row = document.createElement("div");
+        row.className = "line";
+        const val = document.createElement("bdi");
+        val.textContent = text;
+        row.append(label, val);
+        $("#lines").append(row);
+      }
+      function shot(name, caption) {
+        $("#capture img").src = name + ".png";
+        $("#capture img").alt = caption;
+        $("#caption").textContent = caption + " · بزرگ‌نمایی";
+      }
+      function estimate(i) {
+        const count = [999, 1000, 2500][i];
+        selected("#views", i);
+        $("#lines").replaceChildren();
+        line(
+          i === 0 ? "یک بازدید تا حدنصاب" : "برآورد دستمزد",
+          money(first.estimates[count]),
+        );
+        shot("estimate-" + count, "فرم ارسال با " + fa(count) + " بازدید");
+      }
+      function review(i) {
+        selected("#reviews", i);
+        shot(
+          i ? "conflict" : "review",
+          i ? "پیام کمبود بودجه" : "پنل بررسی برند",
+        );
+      }
+      const stages = [
+        [
+          "کمپین Trail kit",
+          "دو ویدیو، بودجهٔ یک تأیید",
+          "دو کریتور هر کدام ۲٬۵۰۰ بازدید اعلام کرده‌اند. برند هر دو ویدیو را در دو تب باز کرده و در هر دو، بودجه کافی به نظر می‌رسد. اگر هم‌زمان تأیید شوند چه اتفاقی می‌افتد؟",
+          "دیدن برآورد کریتور",
+        ],
+        [
+          "دید کریتور",
+          "یک بازدید چه فرقی دارد؟",
+          "از ۱٬۰۰۰ بازدید به بالا، کریتور ۱۰ دلار پایه و به‌ازای هر هزار بازدید ۲٫۵۰ دلار می‌گیرد. تعداد بازدید را انتخاب کنید تا مبلغ پیش از ارسال را ببینید.",
+          "دیدن نتیجهٔ دو تأیید",
+        ],
+        [
+          "دید برند",
+          "ویدیوی دیگر در صف می‌ماند",
+          "دو درخواست به سرور رسیدند. اولین تأیید تمام بودجه را مصرف کرد. ویدیوی دیگر رد نشد و برند می‌تواند با افزایش بودجه دوباره آن را بررسی کند.",
+          "بررسی مبلغ نهایی",
+        ],
+        [
+          "درآمد کریتور",
+          "یک تعهد، یک پرداخت",
+          "هزینه هنگام تأیید ثبت شد. برند وضعیت همان تعهد را به «پرداخت شد» تغییر داد. با تکرار هر دو درخواست هم مبلغ ثابت ماند. اینجا فقط وضعیت پرداخت ثبت می‌شود.",
+          "بازپخش از ابتدا",
+        ],
+      ];
+      let step = 0;
+      function show(index) {
+        step = index;
+        tabs.forEach((b, i) =>
+          i === index
+            ? b.setAttribute("aria-current", "step")
+            : b.removeAttribute("aria-current"),
+        );
+        const [label, title, description, cta] = stages[index];
+        $("#eyebrow").textContent = label;
+        $("h1").textContent = title;
+        $("#story").textContent = description;
+        $("#next span").textContent = cta;
+        $("#prev").hidden = !index;
+        $("#cover").hidden = !!index;
+        $("#capture").hidden = !index;
+        $("#views").hidden = index !== 1;
+        $("#reviews").hidden = index !== 2;
+        $("#lines").replaceChildren();
+        if (index === 0) {
+          line("بودجهٔ در دسترس", money(first.startingBudget));
+          line(
+            "بودجهٔ لازم برای هر دو",
+            money((Number(first.estimates[2500]) * 2).toFixed(2)),
+          );
+        } else if (index === 1) estimate(0);
+        else if (index === 2) {
+          for (const video of first.videos)
+            line(
+              video.state === "approved" ? "تأیید شد" : "در انتظار بررسی",
+              "Take " + video.take + " · " + video.http,
+            );
+          review(1);
+        } else {
+          line("تعهد هنگام تأیید", money(first.pendingBeforePayment));
+          line("هزینه پس از ثبت پرداخت", money(first.spentAfterPayment));
+          line("ماندهٔ بودجه", money(first.remaining));
+          shot("paid", "رسید کریتور");
+        }
+      }
+      $("#cover strong").textContent = money(first.startingBudget);
+      for (const v of first.videos) {
+        const el = document.createElement("div");
+        el.className = "take";
+        el.innerHTML =
+          '<b></b><small dir="rtl">۲٬۵۰۰ بازدید</small><bdi></bdi>';
+        el.querySelector("b").textContent = "Take " + v.take;
+        el.querySelector("bdi").textContent = money(first.estimates[2500]);
+        $(".takes").append(el);
+      }
+      for (const r of proof.receipts) {
+        const row = $("tbody").insertRow();
+        for (const text of [
+          fa(r.run),
+          r.videos.find((v) => v.http === 200).take,
+          r.videos.find((v) => v.http === 409).take,
+          fa(r.payoutCount),
+          money(r.spentAfterPayment),
+          money(r.remaining),
+        ]) {
+          const cell = row.insertCell();
+          cell.dir = "ltr";
+          cell.textContent = text;
+        }
+      }
+      tabs.forEach((b, i) => (b.onclick = () => show(i)));
+      for (const [id, fn] of [
+        ["#views", estimate],
+        ["#reviews", review],
+      ])
+        [...$(id).children].forEach((b, i) => (b.onclick = () => fn(i)));
+      $("#next").onclick = () => show((step + 1) % 4);
+      $("#prev").onclick = () => {
+        show(step - 1);
+        if (!step) $("#next").focus();
+      };
+      $("#capture").onclick = () => {
+        $("dialog img").src = $("#capture img").src;
+        $("dialog img").alt = $("#capture img").alt;
+        $("dialog").showModal();
+        $("dialog").scrollTop = 0;
+      };
+      $("dialog button").onclick = () => $("dialog").close();
+      show(0);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>هزینهٔ بررسی کمپین | CreatorPulse</title>
+  <style>
+    @font-face {
+      font-family: Vazirmatn;
+      src: url(p04/vazirmatn.woff2);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      padding: 30px 18px;
+      max-width: 980px;
+      background: #f5f8f7;
+      color: #142c2b;
+      font:
+        16px/1.85 Vazirmatn,
+        Tahoma,
+        sans-serif;
+    }
+    h1,
+    h2,
+    strong {
+      font-family: Morabba, Vazirmatn, Tahoma, sans-serif;
+      line-height: 1.5;
+    }
+    h1 {
+      font-size: clamp(28px, 4.5vw, 40px);
+      margin: 34px 0 4px;
+    }
+    h2 {
+      margin-top: 0;
+      font-size: 21px;
+    }
+    header,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header b {
+      font:
+        bold 21px Arial,
+        sans-serif;
+      color: #09584f;
+    }
+    button {
+      background: #e2f3ed;
+      color: #09584f;
+      border: none;
+      border-radius: 12px;
+      font: inherit;
+      padding: 8px 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #cce8dd;
+    }
+    p,
+    small {
+      color: #516663;
+    }
+    p {
+      margin-top: 0;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 18px;
+      margin: 24px 0;
+    }
+    section,
+    form {
+      background: white;
+      border: 1px solid #dce5e2;
+      border-radius: 18px;
+      padding: clamp(16px, 3vw, 30px);
+    }
+    label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 15px 0;
+      font-size: 15px;
+    }
+    input {
+      font: inherit;
+      border: 1px solid #cbdad5;
+      border-radius: 9px;
+      background: #f9fbfa;
+      width: 90px;
+      padding: 6px;
+      direction: ltr;
+      text-align: center;
+    }
+    :focus-visible {
+      outline: 3px solid #198172;
+      outline-offset: 2px;
+    }
+    strong {
+      display: block;
+      font-size: 33px;
+      color: #09584f;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid #dce5e2;
+      margin: 22px 0;
+    }
+    .track {
+      background: #e5efeb;
+      border-radius: 6px;
+      overflow: hidden;
+      margin: 4px 0 14px;
+      height: 15px;
+    }
+    i {
+      display: block;
+      background: #ea764a;
+      height: 100%;
+      transition: width 0.2s;
+    }
+    #smart {
+      background: #09584f;
+    }
+    @media (max-width: 740px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <header>
+    <b dir="ltr">CreatorPulse</b
+    ><button type="reset" form="inputs">بازنشانی اعداد</button>
+  </header>
+  <h1>بررسی یک کمپین چقدر زمان می‌برد؟</h1>
+  <p>
+    این ابزار مستقل از پروژه است. اعداد اولیه فرضی‌اند و با تغییر ورودی‌ها،
+    نتیجه روی همین دستگاه محاسبه می‌شود.
+  </p>
+  <main>
+    <form id="inputs">
+      <h2>فرض‌های کمپین</h2>
+      <label
+        >تعداد ویدیوها<input
+          type="number"
+          name="n"
+          value="1000"
+          min="1"
+          max="10000000"
+          required
+      /></label>
+      <label
+        >زمان هر بررسی به ثانیه<input
+          type="number"
+          name="seconds"
+          value="60"
+          min="1"
+          required
+      /></label>
+      <label
+        >موارد نیازمند بررسی کامل (%)<input
+          type="number"
+          name="risk"
+          value="10"
+          min="0"
+          max="100"
+          required
+      /></label>
+      <label
+        >نمونه‌گیری از بقیه (%)<input
+          type="number"
+          name="sample"
+          value="5"
+          min="0"
+          max="100"
+          required
+      /></label>
+      <label
+        >هزینهٔ هر ساعت به دلار<input
+          type="number"
+          name="hour"
+          value="12"
+          step="any"
+          min="0"
+          required
+      /></label>
+      <label
+        >هزینهٔ پردازش هر ویدیو به دلار<input
+          type="number"
+          name="cost"
+          value="0.02"
+          step="any"
+          min="0"
+          required
+      /></label>
+      <label
+        >هزینهٔ ثابت کمپین به دلار<input
+          type="number"
+          name="base"
+          value="0"
+          step="any"
+          min="0"
+          required
+      /></label>
+    </form>
+    <section aria-live="polite">
+      <h2>مقایسه با بررسی دستی همهٔ ویدیوها</h2>
+      <p id="error" hidden>
+        ورودی‌ها را کامل کنید و درصدها را بین صفر و صد بگذارید.
+      </p>
+      <div id="result">
+        <div class="row"><span>بررسی دستی</span><b id="before"></b></div>
+        <div class="track"><i id="manual"></i></div>
+        <div class="row"><span>بررسی گزینشی</span><b id="after"></b></div>
+        <div class="track"><i id="smart"></i></div>
+        <p id="queue"></p>
+        <hr />
+        <div id="caption"></div>
+        <strong id="saving"></strong>
+        <p id="money"></p>
+        <small id="ceiling"></small>
+      </div>
+    </section>
+  </main>
+  <small
+    >تعداد موارد پرریسک و نمونه‌ها جداگانه به بالا گرد می‌شود. برای مدل گزینشی
+    هزینهٔ ثابت، هزینهٔ پردازش همهٔ ویدیوها و زمان بازبینی جمع می‌شوند. هزینهٔ ساخت،
+    خطای تشخیص، اعتراض و زیان احتمالی را پیش از تصمیم جدا بسنجید. نمونه‌گیری فقط
+    در کمپینی مناسب است که بازبینی تک‌تک آثار الزامی نباشد.</small
+  >
+  <script>
+    const $ = (id) => document.getElementById(id),
+      form = $("inputs");
+    const number = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 3 })
+      .format;
+    function show(id, text) {
+      $(id).textContent = text;
+    }
+    function update() {
+      const valid = form.checkValidity();
+      $("error").hidden = valid;
+      $("result").hidden = !valid;
+      if (!valid) return;
+      const { n, seconds, risk, sample, hour, cost, base } = Object.fromEntries(
+        Array.from(new FormData(form), ([k, v]) => [k, Number(v)]),
+      );
+      const flagged = Math.ceil((n * risk) / 100),
+        extra = Math.ceil(((n - flagged) * sample) / 100),
+        checked = flagged + extra;
+      const hours = (n * seconds) / 3600,
+        reduced = (checked * seconds) / 3600;
+      const original = hours * hour,
+        total = reduced * hour + n * cost + base,
+        diff = original - total;
+      show("before", number(hours) + " ساعت");
+      show("after", number(reduced) + " ساعت");
+      $("smart").style.width = (100 * checked) / n + "%";
+      show(
+        "queue",
+        number(flagged) +
+          " مورد منتخب و " +
+          number(extra) +
+          " نمونهٔ تصادفی، در مجموع " +
+          number(checked) +
+          " بررسی انسانی",
+      );
+      show("caption", diff >= 0 ? "صرفه‌جویی تخمینی" : "هزینهٔ اضافهٔ تخمینی");
+      show("saving", number(Math.abs(diff)) + " دلار");
+      show(
+        "money",
+        "هزینهٔ دستی " +
+          number(original) +
+          " دلار و هزینهٔ روش گزینشی " +
+          number(total) +
+          " دلار است.",
+      );
+      const ceiling = (original - reduced * hour - base) / n;
+      show(
+        "ceiling",
+        ceiling > 0
+          ? "برای ارزان‌تر شدن، هزینهٔ پردازش هر ویدیو باید از حدود " +
+              number(ceiling) +
+              " دلار کمتر باشد."
+          : "حتی با پردازش رایگان، روش گزینشی با این فرض‌ها ارزان‌تر نمی‌شود.",
+      );
+    }
+    form.oninput = update;
+    form.onreset = () => setTimeout(update, 0);
+    form.onsubmit = (e) => e.preventDefault();
+    update();
+  </script>
+</html>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 592" width="1240" height="592" role="img" aria-labelledby="name description">
+<title id="name">CreatorPulse approval and payout flow</title>
+<desc id="description">Two separate reviews compete for the same campaign budget. A database transaction checks the latest balance. One commits a pending payout and the other stays in review. Payment recording is separate.</desc>
+<defs>
+<marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#8ad4be" d="M0 0L10 5 0 10Z"/></marker>
+<style>
+text{font-family:Arial,sans-serif;fill:#d7ece6;font-size:19px}
+.title{font-size:27px;font-weight:bold;fill:#fff}
+.head{font-size:22px;font-weight:bold;fill:#fff}
+.code{fill:#94dcc2;font-family:monospace;font-size:18px}
+.node{fill:#114743;stroke:#39736a;stroke-width:1.5}
+path.route{fill:none;stroke:#8ad4be;stroke-width:2.5;marker-end:url(#tip)}
+</style>
+</defs>
+<rect width="1240" height="592" rx="22" fill="#092f2e"/>
+<text x="44" y="58" class="title">Trail kit</text><text x="170" y="57">Two submissions compete for the last $16.25</text>
+<text x="1196" y="56" text-anchor="end" class="code">LOCAL RUN 01</text>
+<path stroke="#37605b" d="M44 85H1196"/>
+<text class="head" x="44" y="137">Next.js</text><text class="head" x="370" y="137">FastAPI + PostgreSQL</text><text class="head" x="832" y="137">Result after each request</text>
+<rect class="node" x="44" y="169" width="264" height="116" rx="14"/>
+<rect class="node" x="44" y="315" width="264" height="116" rx="14"/>
+<text class="head" x="66" y="205">Review A</text><text x="66" y="237">2,500 reported views</text><text class="code" x="66" y="264">Approve $16.25</text>
+<text class="head" x="66" y="351">Review B</text><text x="66" y="383">2,500 reported views</text><text class="code" x="66" y="410">Approve $16.25</text>
+<path class="route" d="M308 227H363"/><path class="route" d="M308 373H363"/>
+<rect x="370" y="169" width="393" height="262" rx="14" fill="#0b3937" stroke="#8ad4be" stroke-dasharray="6 5"/>
+<text x="394" y="206" class="code">PATCH /submissions/{id}/review</text>
+<text x="394" y="251" class="head">Lock campaign → submission</text>
+<text x="394" y="285">Check state and current balance</text>
+<text x="394" y="318">Calculate the full fee in USD</text>
+<path stroke="#376f63" d="M394 344H740"/>
+<text x="394" y="377">Commit approval, fee snapshot</text>
+<text x="394" y="404">and spend together, or roll back.</text>
+<path class="route" d="M763 227H825"/><path class="route" d="M763 373H825"/>
+<rect x="832" y="169" width="364" height="116" rx="14" fill="#fff1df"/>
+<text x="855" y="205" class="head" style="fill:#783d0f">A · 409 · Still in review</text>
+<text x="855" y="238" style="fill:#69380c">Insufficient budget</text>
+<text x="855" y="264" style="fill:#69380c">No new charge</text>
+<rect x="832" y="315" width="364" height="116" rx="14" fill="#d8f6e8"/>
+<text x="855" y="351" class="head" style="fill:#093d34">B · 200 · Approved</text>
+<text x="855" y="383" style="fill:#093d34">One pending payout of $16.25</text>
+<text x="855" y="410" style="fill:#093d34">Remaining budget $0.00</text>
+<path class="route" d="M1014 431V467"/>
+<rect class="node" x="370" y="474" width="826" height="84" rx="14"/>
+<text x="394" y="507" class="code">PATCH /payouts/{id}/mark-paid</text>
+<text x="394" y="537">The brand records an external payment. Total spend stays at $16.25.</text>
+<text x="44" y="508">Order may vary.</text><text x="44" y="537">Retries reuse the record.</text>
+</svg>

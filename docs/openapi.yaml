@@ -1,0 +1,1298 @@
+openapi: 3.1.0
+info:
+  title: CreatorPulse v1 target contract
+  version: 1.0.0
+  description: Write requests with a body use application/json and have a 256 KiB limit. See product.md for product rules.
+security:
+- session: []
+paths:
+  /api/v1/health:
+    get:
+      operationId: health
+      summary: Check database readiness
+      security: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+              example:
+                status: ok
+                database: connected
+        '503':
+          description: Database unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+              example:
+                status: unavailable
+                database: unavailable
+  /api/v1/auth/register:
+    post:
+      operationId: register
+      summary: Create an account and session
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Register'
+            example:
+              email: kai@example.org
+              password: sample-only-123
+              role: creator
+              full_name: Kai Lee
+      responses:
+        '413':
+          $ref: '#/components/responses/payload_too_large'
+        '415':
+          $ref: '#/components/responses/unsupported_media_type'
+        '429':
+          $ref: '#/components/responses/rate_limited'
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+              example:
+                id: e994dde2-a388-4ae3-b0b5-000000000001
+                email: kai@example.org
+                role: creator
+                full_name: Kai Lee
+                is_demo: false
+          headers:
+            Set-Cookie:
+              description: Set HttpOnly session cookie
+              schema:
+                type: string
+                minLength: 1
+        '409':
+          $ref: '#/components/responses/email_taken'
+        '422':
+          $ref: '#/components/responses/invalid_input'
+  /api/v1/auth/login:
+    post:
+      operationId: login
+      summary: Start a session
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Login'
+            example:
+              email: kai@example.org
+              password: sample-only-123
+      responses:
+        '413':
+          $ref: '#/components/responses/payload_too_large'
+        '415':
+          $ref: '#/components/responses/unsupported_media_type'
+        '429':
+          $ref: '#/components/responses/rate_limited'
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+              example:
+                id: e994dde2-a388-4ae3-b0b5-000000000001
+                email: kai@example.org
+                role: creator
+                full_name: Kai Lee
+                is_demo: false
+          headers:
+            Set-Cookie:
+              description: Set HttpOnly session cookie
+              schema:
+                type: string
+                minLength: 1
+        '401':
+          $ref: '#/components/responses/invalid_credentials'
+        '422':
+          $ref: '#/components/responses/invalid_input'
+  /api/v1/auth/demo-login:
+    post:
+      operationId: demoLogin
+      summary: Replace the current session with a seeded account
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Demo'
+            example:
+              role: creator
+      responses:
+        '413':
+          $ref: '#/components/responses/payload_too_large'
+        '415':
+          $ref: '#/components/responses/unsupported_media_type'
+        '429':
+          $ref: '#/components/responses/rate_limited'
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+              example:
+                id: e994dde2-a388-4ae3-b0b5-000000000006
+                email: demo@example.org
+                role: creator
+                full_name: Kai Lee
+                is_demo: true
+          headers:
+            Set-Cookie:
+              description: Set HttpOnly session cookie
+              schema:
+                type: string
+                minLength: 1
+        '403':
+          $ref: '#/components/responses/demo_disabled'
+        '422':
+          $ref: '#/components/responses/invalid_input'
+  /api/v1/auth/logout:
+    post:
+      operationId: logout
+      summary: End session
+      responses:
+        '413':
+          $ref: '#/components/responses/payload_too_large'
+        '415':
+          $ref: '#/components/responses/unsupported_media_type'
+        '204':
+          description: Session cleared
+          headers:
+            Set-Cookie:
+              description: Expire session cookie
+              schema:
+                type: string
+                minLength: 1
+        '401':
+          $ref: '#/components/responses/unauthenticated'
+  /api/v1/auth/me:
+    get:
+      operationId: me
+      summary: Read current account
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+              example:
+                id: e994dde2-a388-4ae3-b0b5-000000000001
+                email: kai@example.org
+                role: creator
+                full_name: Kai Lee
+                is_demo: false
+        '401':
+          $ref: '#/components/responses/unauthenticated'
+  /api/v1/campaigns:
+    post:
+      operationId: createCampaign
+      summary: Brand creates a draft
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCampaign'
+            example:
+              title: Winter launch
+              brief: Show the new backpack on a day hike.
+              budget_cap: '500.00'
+              payout_model: tiered_cpm
+              base_rate: '10.00'
+              cpm_rate: '2.50'
+              min_views_threshold: 1000
+              deadline: '2027-02-01T00:00:00Z'
+      responses:
+        '413':
+          $ref: '#/components/responses/payload_too_large'
+        '415':
+          $ref: '#/components/responses/unsupported_media_type'
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Campaign'
+              example:
+                id: e994dde2-a388-4ae3-b0b5-000000000003
+                brand_id: e994dde2-a388-4ae3-b0b5-000000000002
+                title: Winter launch
+                brief: Show the new backpack on a day hike.
+                budget_cap: '500.00'
+                payout_model: tiered_cpm
+                base_rate: '10.00'
+                cpm_rate: '2.50'
+                min_views_threshold: 1000
+                deadline: '2027-02-01T00:00:00Z'
+                status: draft
+                spent_amount: '0.00'
+                created_at: '2026-12-17T10:00:00Z'
+        '401':
+          $ref: '#/components/responses/unauthenticated'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '422':
+          $ref: '#/components/responses/invalid_input'
+    get:
+      operationId: campaigns
+      summary: Own campaigns or discoverable active campaigns
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Campaigns'
+              example:
+              - id: e994dde2-a388-4ae3-b0b5-000000000003
+                brand_id: e994dde2-a388-4ae3-b0b5-000000000002
+                title: Winter launch
+                brief: Show the new backpack on a day hike.
+                budget_cap: '500.00'
+                payout_model: tiered_cpm
+                base_rate: '10.00'
+                cpm_rate: '2.50'
+                min_views_threshold: 1000
+                deadline: '2027-02-01T00:00:00Z'
+                status: active
+                spent_amount: '0.00'
+                created_at: '2026-12-17T10:00:00Z'
+        '401':
+          $ref: '#/components/responses/unauthenticated'
+  /api/v1/campaigns/{id}:
+    get:
+      operationId: campaign
+      summary: Read visible campaign
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: e994dde2-a388-4ae3-b0b5-000000000003
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Campaign'
+              example:
+                id: e994dde2-a388-4ae3-b0b5-000000000003
+                brand_id: e994dde2-a388-4ae3-b0b5-000000000002
+                title: Winter launch
+                brief: Show the new backpack on a day hike.
+                budget_cap: '500.00'
+                payout_model: tiered_cpm
+                base_rate: '10.00'
+                cpm_rate: '2.50'
+                min_views_threshold: 1000
+                deadline: '2027-02-01T00:00:00Z'
+                status: active
+                spent_amount: '0.00'
+                created_at: '2026-12-17T10:00:00Z'
+        '401':
+          $ref: '#/components/responses/unauthenticated'
+        '404':
+          $ref: '#/components/responses/not_found'
+    patch:
+      operationId: updateCampaign
+      summary: Owner edits campaign or changes its status
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: e994dde2-a388-4ae3-b0b5-000000000003
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateCampaign'
+            example:
+              status: active
+      responses:
+        '413':
+          $ref: '#/components/responses/payload_too_large'
+        '415':
+          $ref: '#/components/responses/unsupported_media_type'
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Campaign'
+              example:
+                id: e994dde2-a388-4ae3-b0b5-000000000003
+                brand_id: e994dde2-a388-4ae3-b0b5-000000000002
+                title: Winter launch
+                brief: Show the new backpack on a day hike.
+                budget_cap: '500.00'
+                payout_model: tiered_cpm
+                base_rate: '10.00'
+                cpm_rate: '2.50'
+                min_views_threshold: 1000
+                deadline: '2027-02-01T00:00:00Z'
+                status: active
+                spent_amount: '0.00'
+                created_at: '2026-12-17T10:00:00Z'
+        '401':
+          $ref: '#/components/responses/unauthenticated'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not_found'
+        '409':
+          $ref: '#/components/responses/invalid_transition'
+        '422':
+          $ref: '#/components/responses/invalid_input'
+  /api/v1/campaigns/{id}/submissions:
+    post:
+      operationId: submit
+      summary: Creator submits a video
+      description: Requires a visible active campaign before its deadline. See product.md for supported HTTPS hosts.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: e994dde2-a388-4ae3-b0b5-000000000003
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Submit'
+            example:
+              platform: youtube
+              video_url: https://www.youtube.com/watch?v=example1234
+              reported_views: 2500
+              notes: null
+      responses:
+        '413':
+          $ref: '#/components/responses/payload_too_large'
+        '415':
+          $ref: '#/components/responses/unsupported_media_type'
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Submission'
+              example:
+                id: e994dde2-a388-4ae3-b0b5-000000000004
+                campaign_id: e994dde2-a388-4ae3-b0b5-000000000003
+                creator_id: e994dde2-a388-4ae3-b0b5-000000000001
+                platform: youtube
+                video_url: https://www.youtube.com/watch?v=example1234
+                reported_views: 2500
+                notes: null
+                status: submitted
+                review_feedback: null
+                reviewed_at: null
+                created_at: '2026-12-17T10:00:00Z'
+        '401':
+          $ref: '#/components/responses/unauthenticated'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not_found'
+        '409':
+          $ref: '#/components/responses/invalid_transition'
+        '422':
+          $ref: '#/components/responses/invalid_input'
+  /api/v1/submissions:
+    get:
+      operationId: submissions
+      summary: Own uploads or submissions to owned campaigns
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Submissions'
+              example:
+              - id: e994dde2-a388-4ae3-b0b5-000000000004
+                campaign_id: e994dde2-a388-4ae3-b0b5-000000000003
+                creator_id: e994dde2-a388-4ae3-b0b5-000000000001
+                platform: youtube
+                video_url: https://www.youtube.com/watch?v=example1234
+                reported_views: 2500
+                notes: null
+                status: submitted
+                review_feedback: null
+                reviewed_at: null
+                created_at: '2026-12-17T10:00:00Z'
+        '401':
+          $ref: '#/components/responses/unauthenticated'
+  /api/v1/submissions/{id}/resubmit:
+    patch:
+      operationId: resubmit
+      summary: Creator replaces a submission after a change request
+      description: Replaces the upload fields on the original ID. Allowed during a pause or after the deadline.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: e994dde2-a388-4ae3-b0b5-000000000004
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Submit'
+            example:
+              platform: youtube
+              video_url: https://www.youtube.com/watch?v=example1234
+              reported_views: 2500
+              notes: Added captions.
+      responses:
+        '413':
+          $ref: '#/components/responses/payload_too_large'
+        '415':
+          $ref: '#/components/responses/unsupported_media_type'
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Submission'
+              example:
+                id: e994dde2-a388-4ae3-b0b5-000000000004
+                campaign_id: e994dde2-a388-4ae3-b0b5-000000000003
+                creator_id: e994dde2-a388-4ae3-b0b5-000000000001
+                platform: youtube
+                video_url: https://www.youtube.com/watch?v=example1234
+                reported_views: 2500
+                notes: Added captions.
+                status: submitted
+                review_feedback: null
+                reviewed_at: null
+                created_at: '2026-12-17T10:00:00Z'
+        '401':
+          $ref: '#/components/responses/unauthenticated'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not_found'
+        '409':
+          $ref: '#/components/responses/invalid_transition'
+        '422':
+          $ref: '#/components/responses/invalid_input'
+  /api/v1/submissions/{id}/review:
+    patch:
+      operationId: review
+      summary: Owner approves, rejects or requests changes
+      description: Approval reserves the full amount once. Repeating approval returns the same submission. Read the settlement from GET /api/v1/payouts.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: e994dde2-a388-4ae3-b0b5-000000000004
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Review'
+            example:
+              status: approved
+      responses:
+        '413':
+          $ref: '#/components/responses/payload_too_large'
+        '415':
+          $ref: '#/components/responses/unsupported_media_type'
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Submission'
+              example:
+                id: e994dde2-a388-4ae3-b0b5-000000000004
+                campaign_id: e994dde2-a388-4ae3-b0b5-000000000003
+                creator_id: e994dde2-a388-4ae3-b0b5-000000000001
+                platform: youtube
+                video_url: https://www.youtube.com/watch?v=example1234
+                reported_views: 2500
+                notes: null
+                status: approved
+                review_feedback: null
+                reviewed_at: '2026-12-18T10:00:00Z'
+                created_at: '2026-12-17T10:00:00Z'
+        '401':
+          $ref: '#/components/responses/unauthenticated'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not_found'
+        '409':
+          description: Insufficient remaining budget (insufficient_budget) or incompatible review state (invalid_transition).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: insufficient_budget
+                message: Remaining budget is too low.
+        '422':
+          $ref: '#/components/responses/invalid_input'
+  /api/v1/payouts:
+    get:
+      operationId: payouts
+      summary: List payouts by ownership
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payouts'
+              example:
+              - id: e994dde2-a388-4ae3-b0b5-000000000005
+                submission_id: e994dde2-a388-4ae3-b0b5-000000000004
+                creator_id: e994dde2-a388-4ae3-b0b5-000000000001
+                status: pending
+                calculated_amount: '16.25'
+                formula_snapshot:
+                  version: v1
+                  currency: USD
+                  payout_model: tiered_cpm
+                  base_rate: '10.00'
+                  cpm_rate: '2.50'
+                  min_views_threshold: 1000
+                  reported_views: 2500
+                created_at: '2026-12-18T10:00:00Z'
+                paid_at: null
+        '401':
+          $ref: '#/components/responses/unauthenticated'
+  /api/v1/payouts/{id}/mark-paid:
+    patch:
+      operationId: markPaid
+      summary: Owner records settlement once
+      description: Records an external payment. Repeated requests preserve paid_at and never change campaign spend.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: e994dde2-a388-4ae3-b0b5-000000000005
+      responses:
+        '413':
+          $ref: '#/components/responses/payload_too_large'
+        '415':
+          $ref: '#/components/responses/unsupported_media_type'
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payout'
+              example:
+                id: e994dde2-a388-4ae3-b0b5-000000000005
+                submission_id: e994dde2-a388-4ae3-b0b5-000000000004
+                creator_id: e994dde2-a388-4ae3-b0b5-000000000001
+                status: paid
+                calculated_amount: '16.25'
+                formula_snapshot:
+                  version: v1
+                  currency: USD
+                  payout_model: tiered_cpm
+                  base_rate: '10.00'
+                  cpm_rate: '2.50'
+                  min_views_threshold: 1000
+                  reported_views: 2500
+                created_at: '2026-12-18T10:00:00Z'
+                paid_at: '2026-12-18T10:00:00Z'
+        '401':
+          $ref: '#/components/responses/unauthenticated'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not_found'
+  /api/v1/analytics/overview:
+    get:
+      operationId: overview
+      summary: Role-specific totals
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Overview'
+              example:
+                role: brand_admin
+                budget_cap: '500.00'
+                spent_amount: '16.25'
+                remaining: '483.75'
+                approved_views: 2500
+                effective_cpm: '6.50'
+        '401':
+          $ref: '#/components/responses/unauthenticated'
+components:
+  securitySchemes:
+    session:
+      type: apiKey
+      in: cookie
+      name: cp_session
+  schemas:
+    Health:
+      type: object
+      additionalProperties: false
+      required:
+      - status
+      - database
+      properties:
+        status:
+          type: string
+          enum:
+          - ok
+          - unavailable
+        database:
+          type: string
+          enum:
+          - connected
+          - unavailable
+    Error:
+      type: object
+      additionalProperties: false
+      required:
+      - code
+      - message
+      properties:
+        code:
+          type: string
+          minLength: 1
+        message:
+          type: string
+          minLength: 1
+    Register:
+      type: object
+      additionalProperties: false
+      required:
+      - email
+      - password
+      - full_name
+      - role
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 8
+        full_name:
+          type: string
+          minLength: 1
+        role:
+          type: string
+          enum:
+          - brand_admin
+          - creator
+    Login:
+      type: object
+      additionalProperties: false
+      required:
+      - email
+      - password
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 8
+    Demo:
+      type: object
+      additionalProperties: false
+      required:
+      - role
+      properties:
+        role:
+          type: string
+          enum:
+          - brand_admin
+          - creator
+    User:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - email
+      - full_name
+      - role
+      - is_demo
+      properties:
+        id:
+          type: string
+          format: uuid
+        email:
+          type: string
+          format: email
+        full_name:
+          type: string
+          minLength: 1
+        role:
+          type: string
+          enum:
+          - brand_admin
+          - creator
+        is_demo:
+          type: boolean
+    CreateCampaign:
+      type: object
+      additionalProperties: false
+      required:
+      - title
+      - brief
+      - budget_cap
+      - payout_model
+      - base_rate
+      - cpm_rate
+      - min_views_threshold
+      - deadline
+      properties:
+        title:
+          type: string
+          minLength: 1
+        brief:
+          type: string
+          minLength: 1
+        budget_cap:
+          type: string
+          pattern: ^[0-9]+[.][0-9]{2}$
+        payout_model:
+          type: string
+          enum:
+          - fixed
+          - tiered_cpm
+        base_rate:
+          type: string
+          pattern: ^[0-9]+[.][0-9]{2}$
+        cpm_rate:
+          type: string
+          pattern: ^[0-9]+[.][0-9]{2}$
+        min_views_threshold:
+          type: integer
+          minimum: 0
+        deadline:
+          type: string
+          format: date-time
+    UpdateCampaign:
+      type: object
+      additionalProperties: false
+      required: []
+      properties:
+        title:
+          type: string
+          minLength: 1
+        brief:
+          type: string
+          minLength: 1
+        budget_cap:
+          type: string
+          pattern: ^[0-9]+[.][0-9]{2}$
+        payout_model:
+          type: string
+          enum:
+          - fixed
+          - tiered_cpm
+        base_rate:
+          type: string
+          pattern: ^[0-9]+[.][0-9]{2}$
+        cpm_rate:
+          type: string
+          pattern: ^[0-9]+[.][0-9]{2}$
+        min_views_threshold:
+          type: integer
+          minimum: 0
+        deadline:
+          type: string
+          format: date-time
+        status:
+          type: string
+          enum:
+          - draft
+          - active
+          - paused
+          - completed
+      minProperties: 1
+    Campaign:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - brand_id
+      - title
+      - brief
+      - budget_cap
+      - payout_model
+      - base_rate
+      - cpm_rate
+      - min_views_threshold
+      - deadline
+      - status
+      - created_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        brand_id:
+          type: string
+          format: uuid
+        title:
+          type: string
+          minLength: 1
+        brief:
+          type: string
+          minLength: 1
+        budget_cap:
+          type: string
+          pattern: ^[0-9]+[.][0-9]{2}$
+        payout_model:
+          type: string
+          enum:
+          - fixed
+          - tiered_cpm
+        base_rate:
+          type: string
+          pattern: ^[0-9]+[.][0-9]{2}$
+        cpm_rate:
+          type: string
+          pattern: ^[0-9]+[.][0-9]{2}$
+        min_views_threshold:
+          type: integer
+          minimum: 0
+        deadline:
+          type: string
+          format: date-time
+        status:
+          type: string
+          enum:
+          - draft
+          - active
+          - paused
+          - completed
+        created_at:
+          type: string
+          format: date-time
+        spent_amount:
+          type: string
+          pattern: ^[0-9]+[.][0-9]{2}$
+    Campaigns:
+      type: array
+      items:
+        $ref: '#/components/schemas/Campaign'
+    Submit:
+      type: object
+      additionalProperties: false
+      required:
+      - video_url
+      - platform
+      - reported_views
+      properties:
+        video_url:
+          type: string
+          format: uri
+          maxLength: 2048
+          pattern: ^https://
+        platform:
+          type: string
+          enum:
+          - instagram
+          - youtube
+          - tiktok
+        reported_views:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+        notes:
+          anyOf:
+          - type: string
+            minLength: 1
+            maxLength: 4000
+          - type: 'null'
+    Review:
+      oneOf:
+      - type: object
+        additionalProperties: false
+        required:
+        - status
+        properties:
+          status:
+            type: string
+            enum:
+            - approved
+      - type: object
+        additionalProperties: false
+        required:
+        - status
+        - review_feedback
+        properties:
+          status:
+            type: string
+            enum:
+            - changes_requested
+            - rejected
+          review_feedback:
+            type: string
+            minLength: 1
+            maxLength: 4000
+    Submission:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - campaign_id
+      - creator_id
+      - video_url
+      - platform
+      - reported_views
+      - notes
+      - status
+      - review_feedback
+      - reviewed_at
+      - created_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        campaign_id:
+          type: string
+          format: uuid
+        creator_id:
+          type: string
+          format: uuid
+        video_url:
+          type: string
+          format: uri
+          pattern: ^https://
+        platform:
+          type: string
+          enum:
+          - instagram
+          - youtube
+          - tiktok
+        reported_views:
+          type: integer
+          minimum: 0
+        notes:
+          anyOf:
+          - type: string
+            minLength: 1
+          - type: 'null'
+        status:
+          type: string
+          enum:
+          - submitted
+          - changes_requested
+          - approved
+          - rejected
+        review_feedback:
+          anyOf:
+          - type: string
+            minLength: 1
+          - type: 'null'
+        reviewed_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+        created_at:
+          type: string
+          format: date-time
+    Submissions:
+      type: array
+      items:
+        $ref: '#/components/schemas/Submission'
+    Payout:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - submission_id
+      - creator_id
+      - calculated_amount
+      - formula_snapshot
+      - status
+      - paid_at
+      - created_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        submission_id:
+          type: string
+          format: uuid
+        creator_id:
+          type: string
+          format: uuid
+        calculated_amount:
+          type: string
+          pattern: ^[0-9]+[.][0-9]{2}$
+        formula_snapshot:
+          type: object
+          additionalProperties: false
+          required:
+          - version
+          - payout_model
+          - base_rate
+          - cpm_rate
+          - min_views_threshold
+          - reported_views
+          - currency
+          properties:
+            version:
+              type: string
+              enum:
+              - v1
+            payout_model:
+              type: string
+              enum:
+              - fixed
+              - tiered_cpm
+            base_rate:
+              type: string
+              pattern: ^[0-9]+[.][0-9]{2}$
+            cpm_rate:
+              type: string
+              pattern: ^[0-9]+[.][0-9]{2}$
+            min_views_threshold:
+              type: integer
+              minimum: 0
+            reported_views:
+              type: integer
+              minimum: 0
+            currency:
+              type: string
+              enum:
+              - USD
+        status:
+          type: string
+          enum:
+          - pending
+          - paid
+        paid_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+        created_at:
+          type: string
+          format: date-time
+    Payouts:
+      type: array
+      items:
+        $ref: '#/components/schemas/Payout'
+    BrandReport:
+      type: object
+      additionalProperties: false
+      required:
+      - role
+      - budget_cap
+      - spent_amount
+      - remaining
+      - approved_views
+      - effective_cpm
+      properties:
+        role:
+          type: string
+          enum:
+          - brand_admin
+        budget_cap:
+          type: string
+          pattern: ^[0-9]+[.][0-9]{2}$
+        spent_amount:
+          type: string
+          pattern: ^[0-9]+[.][0-9]{2}$
+        remaining:
+          type: string
+          pattern: ^[0-9]+[.][0-9]{2}$
+        approved_views:
+          type: integer
+          minimum: 0
+        effective_cpm:
+          anyOf:
+          - type: string
+            pattern: ^[0-9]+[.][0-9]{2}$
+          - type: 'null'
+    CreatorReport:
+      type: object
+      additionalProperties: false
+      required:
+      - role
+      - pending
+      - paid
+      - approval_rate
+      properties:
+        role:
+          type: string
+          enum:
+          - creator
+        pending:
+          type: string
+          pattern: ^[0-9]+[.][0-9]{2}$
+        paid:
+          type: string
+          pattern: ^[0-9]+[.][0-9]{2}$
+        approval_rate:
+          anyOf:
+          - type: number
+            minimum: 0
+            maximum: 1
+          - type: 'null'
+      examples:
+      - role: creator
+        pending: '16.25'
+        paid: '0.00'
+        approval_rate: 1
+    Overview:
+      oneOf:
+      - $ref: '#/components/schemas/BrandReport'
+      - $ref: '#/components/schemas/CreatorReport'
+  responses:
+    payload_too_large:
+      description: Request is too large.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: payload_too_large
+            message: Request is too large.
+    unsupported_media_type:
+      description: Send a JSON request.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: unsupported_media_type
+            message: Send a JSON request.
+    rate_limited:
+      description: Too many attempts. Try again in one minute.
+      headers:
+        Retry-After:
+          description: Seconds to wait
+          schema:
+            type: integer
+            example: 60
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: rate_limited
+            message: Too many attempts. Try again in one minute.
+    email_taken:
+      description: Email already registered.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: email_taken
+            message: Email already registered.
+    invalid_input:
+      description: Check the request fields.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: invalid_input
+            message: Check the request fields.
+    invalid_credentials:
+      description: Invalid email or password.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: invalid_credentials
+            message: Invalid email or password.
+    demo_disabled:
+      description: Demo login is disabled.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: demo_disabled
+            message: Demo login is disabled.
+    unauthenticated:
+      description: Sign in to continue.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: unauthenticated
+            message: Sign in to continue.
+    forbidden:
+      description: This role cannot perform this action.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: forbidden
+            message: This role cannot perform this action.
+    not_found:
+      description: Resource not found.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: not_found
+            message: Resource not found.
+    invalid_transition:
+      description: This operation conflicts with the current state.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: invalid_transition
+            message: This operation conflicts with the current state.
+    insufficient_budget:
+      description: Remaining budget is too low.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: insufficient_budget
+            message: Remaining budget is too low.

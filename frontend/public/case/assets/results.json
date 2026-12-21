@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "terms": {
+    "budget_cap": "16.25",
+    "payout_model": "tiered_cpm",
+    "base_rate": "10.00",
+    "cpm_rate": "2.50",
+    "min_views_threshold": 1000
+  },
+  "receipts": [
+    {
+      "run": 1,
+      "checkedAt": "2026-12-21T17:13:35.060Z",
+      "estimates": {
+        "999": "0.00",
+        "1000": "12.50",
+        "2500": "16.25"
+      },
+      "startingBudget": "16.25",
+      "waitingPostgresSessions": 2,
+      "videos": [
+        {
+          "take": "A",
+          "http": 409,
+          "state": "submitted",
+          "error": "insufficient_budget"
+        },
+        {
+          "take": "B",
+          "http": 200,
+          "state": "approved",
+          "error": null
+        }
+      ],
+      "payoutCount": 1,
+      "pendingBeforePayment": "16.25",
+      "spentAfterPayment": "16.25",
+      "remaining": "0.00",
+      "creatorPaid": "16.25",
+      "repeatApprovalUnchanged": true,
+      "repeatPaymentUnchanged": true
+    },
+    {
+      "run": 2,
+      "checkedAt": "2026-12-21T17:14:08.197Z",
+      "estimates": {
+        "999": "0.00",
+        "1000": "12.50",
+        "2500": "16.25"
+      },
+      "startingBudget": "16.25",
+      "waitingPostgresSessions": 2,
+      "videos": [
+        {
+          "take": "A",
+          "http": 409,
+          "state": "submitted",
+          "error": "insufficient_budget"
+        },
+        {
+          "take": "B",
+          "http": 200,
+          "state": "approved",
+          "error": null
+        }
+      ],
+      "payoutCount": 1,
+      "pendingBeforePayment": "16.25",
+      "spentAfterPayment": "16.25",
+      "remaining": "0.00",
+      "creatorPaid": "16.25",
+      "repeatApprovalUnchanged": true,
+      "repeatPaymentUnchanged": true
+    },
+    {
+      "run": 3,
+      "checkedAt": "2026-12-21T17:14:43.362Z",
+      "estimates": {
+        "999": "0.00",
+        "1000": "12.50",
+        "2500": "16.25"
+      },
+      "startingBudget": "16.25",
+      "waitingPostgresSessions": 2,
+      "videos": [
+        {
+          "take": "A",
+          "http": 409,
+          "state": "submitted",
+          "error": "insufficient_budget"
+        },
+        {
+          "take": "B",
+          "http": 200,
+          "state": "approved",
+          "error": null
+        }
+      ],
+      "payoutCount": 1,
+      "pendingBeforePayment": "16.25",
+      "spentAfterPayment": "16.25",
+      "remaining": "0.00",
+      "creatorPaid": "16.25",
+      "repeatApprovalUnchanged": true,
+      "repeatPaymentUnchanged": true
+    }
+  ]
+}

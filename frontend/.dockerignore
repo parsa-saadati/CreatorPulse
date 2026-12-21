@@ -1,0 +1,15 @@
+node_modules
+out
+src/app/local-font.css
+.next
+.env*
+*.tsbuildinfo
+*.log
+next-env.d.ts
+test-results
+playwright-report
+.preview
+tests
+e2e
+playwright.config.ts
+portfolio

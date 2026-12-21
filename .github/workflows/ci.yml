@@ -1,0 +1,127 @@
+name: CreatorPulse CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.7"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Start PostgreSQL
+        run: |
+          cp .env.example .env
+          docker compose config --quiet
+          docker compose up -d --wait db
+      - name: Check API and contract against PostgreSQL
+        working-directory: backend
+        run: |
+          uv sync --locked
+          uv run --locked ruff check .
+          uv run --locked ruff format --check .
+          uv run --locked alembic upgrade head
+          uv run --locked alembic check
+          uv run --locked python -m app.seed
+          uv run --locked pytest -q
+      - name: Check frontend types
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run typecheck
+          npm test
+      - name: Build services and verify the same-origin proxy
+        run: |
+          docker compose up --build --wait -d
+          curl -fsS http://127.0.0.1:3000/ > /dev/null
+          curl -fsS http://127.0.0.1:3000/api/v1/health | jq -e '.status == "ok" and .database == "connected"'
+      - name: Exercise sessions, reviews and payouts through Next.js
+        working-directory: backend
+        run: uv run --locked python scripts/smoke.py 3000
+      - name: Test desktop and mobile workspaces
+        working-directory: frontend
+        env:
+          UI_TEST_URL: http://127.0.0.1:3000
+          PW_CHANNEL: chromium
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:ui
+      - name: Show startup logs
+        if: failure()
+        run: docker compose logs --tail 60
+      - name: Stop services
+        if: always()
+        run: docker compose down
+
+  pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Choose the GitHub project path
+        run: |
+          name="${GITHUB_REPOSITORY#*/}"
+          prefix="/$name"
+          if [[ "${name,,}" == "${GITHUB_REPOSITORY_OWNER,,}.github.io" ]]; then prefix=""; fi
+          echo "NEXT_PUBLIC_BASE_PATH=$prefix" >> "$GITHUB_ENV"
+      - run: npm ci
+      - run: npm run pages
+      - name: Check both roles, isolation and playback in the static build
+        env:
+          PW_CHANNEL: chrome
+        run: npm run test:pages
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          path: frontend/out
+
+  publish:
+    needs: [verify, pages]
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && vars.PUBLISH_PAGES == 'true'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish only the validated Pages artifact
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Check public entry points
+        env:
+          SITE: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          for route in "" demo/ case/index.html tour/en.vtt tour/fa.vtt; do
+            curl --fail --location --retry 5 --retry-all-errors --retry-delay 4 --max-time 25 -sS "${SITE%/}/$route" -o /dev/null
+          done

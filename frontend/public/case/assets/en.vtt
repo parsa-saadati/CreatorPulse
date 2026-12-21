@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.000
+Two creators submit videos. Only one fee fits the remaining budget.
+
+00:00:05.000 --> 00:00:10.000
+Each video would earn $16.25. The campaign has exactly $16.25 left.
+
+00:00:10.000 --> 00:00:15.000
+At 999 views, the creator must confirm they’ll earn nothing.
+
+00:00:15.000 --> 00:00:20.000
+At 1,000 views, the base fee and the full view rate both apply.
+
+00:00:20.000 --> 00:00:25.000
+At 2,500 views, the estimate reaches $16.25. No funds are reserved yet.
+
+00:00:25.000 --> 00:00:30.000
+The brand sees the same balance in two tabs and clicks both approvals.
+
+00:00:30.000 --> 00:00:35.000
+The test holds a campaign lock until both database sessions are waiting.
+
+00:00:35.000 --> 00:00:40.000
+One approval commits the fee. The next request sees a zero balance.
+
+00:00:40.000 --> 00:00:45.000
+The other video stays in review. Raising the cap needs a separate decision.
+
+00:00:45.000 --> 00:00:50.000
+The brand records an external payment against the existing payout.
+
+00:00:50.000 --> 00:00:55.000
+Retrying approval and payment leaves the original amount unchanged.
+
+00:00:55.000 --> 00:01:00.000
+Three local runs. Each produced one payout and no overspend.

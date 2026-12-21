@@ -1,0 +1,1069 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CreatorPulse — Two videos, one payout</title>
+    <style>
+      @font-face {
+        font-family: Manrope;
+        src: url(../p04/manrope.woff2);
+        font-weight: 200 800;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: Vazir;
+        src: url(../p04/vazirmatn.woff2);
+        font-weight: 100 900;
+        font-display: swap;
+      }
+      :root {
+        --ink: #112f2d;
+        --pine: #09584f;
+        --foam: #e6f4ee;
+        --mist: #f5f8f7;
+        --line: #d3e2dd;
+        --dim: #465f5c;
+        --ember: #ff9058;
+        scroll-behavior: smooth;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--mist);
+        color: var(--ink);
+        font:
+          500 17px/1.65 Manrope,
+          Arial,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      [lang="fa"] body {
+        font-family: Vazir, Tahoma, sans-serif;
+        line-height: 1.9;
+      }
+      bdi,
+      .brand,
+      [dir="ltr"] {
+        font-family: Manrope, Arial, sans-serif;
+        unicode-bidi: isolate;
+      }
+      main,
+      header,
+      footer {
+        max-width: 1180px;
+        width: 92%;
+        margin: auto;
+      }
+      header,
+      footer,
+      .row,
+      .brand,
+      .links,
+      .controls,
+      .head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+      }
+      header {
+        height: 88px;
+      }
+      footer {
+        margin: 24px auto 42px;
+        font-size: 14px;
+        color: var(--dim);
+        flex-wrap: wrap;
+      }
+      button,
+      a {
+        font: inherit;
+        color: var(--pine);
+        cursor: pointer;
+        text-underline-offset: 5px;
+      }
+      button {
+        border: none;
+        background: none;
+        padding: 0;
+        min-height: 44px;
+      }
+      :focus-visible {
+        outline: 3px solid #d56c26;
+        outline-offset: 4px;
+      }
+      .brand {
+        font-size: 23px;
+        font-weight: 800;
+        letter-spacing: -0.9px;
+        gap: 9px;
+      }
+      .links,
+      .controls {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+      }
+      .links {
+        font-size: 15px;
+        font-weight: 700;
+        gap: 24px;
+      }
+      .links a {
+        text-decoration: none;
+      }
+      .links a:hover {
+        text-decoration: underline;
+      }
+      #lang {
+        padding-inline: 16px;
+        border: 1px solid #adc6bf;
+        border-radius: 12px;
+        font-family: Manrope, Vazir, Tahoma, sans-serif;
+      }
+      .hero {
+        background: #092f2e;
+        color: white;
+        display: grid;
+        grid-template-columns: 55% 45%;
+        overflow: hidden;
+        border-radius: 26px;
+        min-height: 490px;
+      }
+      .copy {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: clamp(28px, 4.35vw, 64px);
+      }
+      .kicker {
+        font-size: 15px;
+        color: #b8e4d7;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 650;
+      }
+      .kicker:before {
+        content: "";
+        width: 20px;
+        height: 3px;
+        background: var(--ember);
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      figure {
+        margin: 0;
+      }
+      h1,
+      h2,
+      h3 {
+        line-height: 1.14;
+        letter-spacing: -0.046em;
+        font-weight: 800;
+        text-wrap: balance;
+      }
+      :lang(fa):is(h1, h2, h3) {
+        letter-spacing: normal;
+        line-height: 1.45;
+      }
+      h1 {
+        font-size: clamp(45px, 5.2vw, 76px);
+        margin: 22px 0;
+      }
+      h1:lang(fa) {
+        font-size: clamp(36px, 4.2vw, 62px);
+      }
+      h2 {
+        font-size: clamp(27px, 3vw, 39px);
+        margin-bottom: 20px;
+      }
+      h3 {
+        font-size: 23px;
+        margin-bottom: 12px;
+      }
+      p {
+        color: var(--dim);
+        text-wrap: pretty;
+        max-width: 70ch;
+      }
+      .copy p {
+        color: #d5e7e1;
+        max-width: 45ch;
+        font-size: 18px;
+      }
+      .hero figure {
+        position: relative;
+        min-height: 100%;
+      }
+      .hero img {
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+        position: absolute;
+        inset: 0;
+        object-position: 45% 34%;
+      }
+      .hero figcaption {
+        position: absolute;
+        inset: auto 0 0;
+        padding: 72px 28px 26px;
+        background: linear-gradient(transparent, #051c1ad4);
+        color: white;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+      }
+      .hero figcaption:before {
+        content: "";
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--ember);
+      }
+      .controls {
+        margin-top: 32px;
+      }
+      .primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 21px;
+        gap: 10px;
+        background: #d8f6e8;
+        color: #073e37;
+        border-radius: 13px;
+        font-weight: 800;
+      }
+      .primary:hover {
+        background: white;
+      }
+      .controls a {
+        color: white;
+        font-weight: 600;
+        font-size: 15px;
+      }
+      section {
+        margin: 62px 0;
+        scroll-margin-top: 20px;
+      }
+      .split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6%;
+        padding-inline: 3%;
+      }
+      .split p + p {
+        margin-top: 12px;
+      }
+      .claim {
+        border-inline-start: 3px solid var(--pine);
+        padding-inline-start: 24px;
+      }
+      .screens {
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: white;
+        overflow: hidden;
+      }
+      .story {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .story > div {
+        padding: clamp(22px, 3.8vw, 52px);
+        align-self: center;
+      }
+      .story figure {
+        display: grid;
+        place-items: center;
+        gap: 14px;
+        padding: 26px;
+        background: #dcece5;
+        align-content: center;
+      }
+      .story figure img {
+        display: block;
+        max-height: 520px;
+        max-width: 100%;
+        border-radius: 14px;
+        box-shadow: 0 12px 30px #072f2821;
+        cursor: zoom-in;
+      }
+      .story figcaption {
+        font-size: 14px;
+        color: #325953;
+      }
+      .story nav {
+        display: grid;
+        border-top: 1px solid var(--line);
+        margin-top: 22px;
+      }
+      .story nav button {
+        border-bottom: 1px solid var(--line);
+        padding: 17px 0;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 12px;
+        text-align: start;
+        align-items: baseline;
+        color: var(--dim);
+      }
+      nav b {
+        font-size: 18px;
+      }
+      nav span {
+        display: block;
+      }
+      nav bdi {
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      nav button[aria-pressed="true"],
+      nav button:hover {
+        color: var(--pine);
+      }
+      nav button[aria-pressed="true"] bdi {
+        box-shadow: inset 0 -4px 0 #ffac78;
+      }
+      nav small {
+        display: none;
+        margin-top: 8px;
+        font-size: 16px;
+        color: #345554;
+      }
+      nav [aria-pressed="true"] small {
+        display: block;
+      }
+      .head {
+        margin-bottom: 22px;
+        align-items: baseline;
+        flex-wrap: wrap;
+      }
+      .head h2 {
+        margin-bottom: 0;
+      }
+      .flow {
+        display: block;
+        width: 100%;
+        background: #092f2e;
+        border-radius: 20px;
+      }
+      .proof {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: clamp(20px, 3.4vw, 48px);
+      }
+      .proof p {
+        max-width: 85ch;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: start;
+        margin: 28px 0;
+      }
+      td,
+      th {
+        text-align: start;
+        padding: 13px 10px;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        font-size: 14px;
+        color: var(--dim);
+        font-weight: 650;
+      }
+      td {
+        font-weight: 700;
+      }
+      td:nth-child(2) {
+        color: var(--pine);
+      }
+      td:nth-child(3) {
+        color: #8e501a;
+      }
+      .proof .links {
+        margin-top: 20px;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--pine);
+        font-weight: 700;
+        padding: 10px 0;
+      }
+      .credits {
+        border-top: 1px solid var(--line);
+        padding-top: 24px;
+        margin-bottom: 0;
+        font-size: 14px;
+        color: var(--dim);
+      }
+      dialog {
+        background: #092f2e;
+        border: 0;
+        border-radius: 18px;
+        max-height: 94dvh;
+        padding: 0;
+        color: white;
+        max-width: 95vw;
+      }
+      dialog::backdrop {
+        background: #031c1cea;
+      }
+      dialog button {
+        position: sticky;
+        top: 0;
+        width: 100%;
+        background: #092f2e;
+        color: white;
+        z-index: 2;
+      }
+      dialog video {
+        display: block;
+        width: min(92vw, 1240px);
+        max-height: 78dvh;
+      }
+      dialog img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 850px) {
+        .hero {
+          grid-template-columns: 1fr 40%;
+          min-height: 0;
+        }
+        .copy {
+          padding: 28px;
+        }
+        h1 {
+          font-size: 41px;
+        }
+        .copy p {
+          font-size: 16px;
+        }
+        .controls {
+          gap: 14px;
+        }
+        .story {
+          grid-template-columns: 1fr 44%;
+        }
+        .story figure {
+          padding: 18px;
+        }
+        nav button {
+          font-size: 15px;
+        }
+        .split {
+          padding: 0;
+          gap: 25px;
+        }
+        section {
+          margin: 42px 0;
+        }
+      }
+      @media (max-width: 680px) {
+        body {
+          font-size: 16px;
+        }
+        header {
+          height: 70px;
+        }
+        .brand {
+          font-size: 19px;
+        }
+        .links {
+          gap: 12px;
+          font-size: 14px;
+        }
+        header .links a {
+          display: none;
+        }
+        .hero,
+        .split,
+        .story {
+          display: block;
+        }
+        .hero {
+          border-radius: 18px;
+        }
+        .copy {
+          padding: 26px 20px 30px;
+        }
+        .hero figure {
+          height: 260px;
+          min-height: 0;
+        }
+        .hero img {
+          object-position: center 25%;
+        }
+        .hero figcaption {
+          padding: 35px 20px 13px;
+        }
+        h1 {
+          font-size: clamp(35px, 10.5vw, 47px);
+          margin: 16px 0;
+        }
+        h1:lang(fa) {
+          font-size: clamp(28px, 8.5vw, 40px);
+        }
+        h2 {
+          margin-bottom: 12px;
+        }
+        .controls {
+          margin-top: 22px;
+        }
+        section {
+          margin: 36px 0;
+        }
+        .claim,
+        .split > div + div {
+          margin-top: 24px;
+        }
+        .claim {
+          padding-inline-start: 16px;
+        }
+        .story > div {
+          padding: 20px;
+        }
+        .story nav button {
+          padding: 12px 0;
+        }
+        .story figure img {
+          max-height: 440px;
+        }
+        .head {
+          gap: 10px;
+        }
+        .head a {
+          font-size: 14px;
+        }
+        td,
+        th {
+          padding: 8px 3px;
+          font-size: 13px;
+        }
+        .proof {
+          padding: 16px;
+        }
+        .proof .links {
+          gap: 16px;
+        }
+        .flow {
+          min-width: 720px;
+        }
+        .flowbox {
+          overflow: auto;
+          border-radius: 15px;
+          direction: ltr;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        :root {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand" dir="ltr">
+        <svg width="35" height="35" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="11" fill="#09584f" />
+          <path
+            d="M8 18v5m6-11v16m6-21v26m6-19v12"
+            stroke="white"
+            stroke-width="3.6"
+            stroke-linecap="round"
+          />
+          <circle cx="32" cy="20" r="2.3" fill="#ff9058" /></svg
+        >CreatorPulse
+      </div>
+      <div class="links">
+        <a href="#product" data-fa="تجربهٔ محصول">Product</a
+        ><a href="#data" data-fa="مسیر داده">Data flow</a
+        ><a href="#evidence" data-fa="شواهد">Evidence</a
+        ><button id="lang" lang="fa">فارسی</button>
+      </div>
+    </header>
+    <main>
+      <div class="hero">
+        <div class="copy">
+          <div class="kicker" data-fa="مطالعهٔ موردی مهندسی محصول">
+            Product engineering case study
+          </div>
+          <h1>
+            <span data-fa="دو ویدیو.">Two videos.</span><br /><span
+              data-fa="بودجهٔ یک تأیید."
+              >One payout.</span
+            >
+          </h1>
+          <p
+            data-fa="دو کریتور برای یک کمپین ویدیو فرستاده‌اند. برند در دو تب، برای تأیید هر کدام بودجهٔ کافی می‌بیند. اگر هر دو را هم‌زمان تأیید کند، چه اتفاقی می‌افتد؟"
+          >
+            Two creators submit videos. A brand opens both in separate tabs.
+            Each tab shows enough budget for one approval. What happens when
+            both requests arrive together?
+          </p>
+          <div class="controls">
+            <button class="primary" id="watch">
+              <svg
+                width="19"
+                height="19"
+                viewBox="0 0 20 20"
+                aria-hidden="true"
+              >
+                <path fill="currentColor" d="M4 2L18 10 4 18Z" /></svg
+              ><span data-fa="تماشای دموی یک‌دقیقه‌ای"
+                >Watch the 60s demo</span
+              ></button
+            ><a href="#evidence" data-fa="نتیجهٔ آزمون">See the test results</a>
+          </div>
+        </div>
+        <figure>
+          <img alt="" src="../p04/coast.webp" />
+          <figcaption data-fa="کمپین آزمایشی Trail kit · اجرای محلی">
+            Trail kit campaign · Local prototype
+          </figcaption>
+        </figure>
+      </div>
+      <section class="split">
+        <div>
+          <h2 data-fa="دستمزد از چه زمانی قطعی می‌شود؟">
+            When is the fee owed?
+          </h2>
+          <p
+            data-fa="کریتور پیش از ارسال باید بداند تعداد بازدید چه تأثیری بر درآمد دارد. برند هم باید مطمئن باشد مبلغ تعهدشده از سقف کمپین بیشتر نمی‌شود."
+          >
+            A creator needs to know what their views are worth before
+            submitting. A brand needs to know each approved fee fits inside the
+            campaign budget.
+          </p>
+          <p
+            data-fa="تصمیم گرفتم بودجه هنگام تأیید ویدیو مصرف شود. کمبود بودجه دلیلی برای رد محتوا نیست. ویدیوی دیگر با همان شناسه در صف می‌ماند."
+          >
+            I chose to commit funds when the brand approves a video. A shortfall
+            says nothing about content quality, so the other submission keeps
+            its place in review.
+          </p>
+        </div>
+        <div class="claim">
+          <h3 data-fa="چرا بودجه را موقع ارسال رزرو نکنیم؟">
+            Why skip reservations at submission?
+          </h3>
+          <p
+            data-fa="رزرو زودهنگام می‌تواند بودجه را درگیر ویدیوهایی کند که هرگز تأیید نمی‌شوند. در این نمونهٔ ارسال آزاد، کریتور پیش از ارسال می‌بیند که درآمد تضمین‌شده نیست."
+          >
+            An early reservation can tie up funds in videos the brand may never
+            accept. I show creators that their estimate can change and that
+            submission reserves no funds.
+          </p>
+          <p
+            data-fa="در عوض ممکن است کریتور برای ویدیویی زمان بگذارد و بودجه تمام شود. برای کار سفارشی با دستمزد تضمینی، رزرو پیش از تولید را انتخاب می‌کردم."
+          >
+            The trade-off is real. A creator may finish a video after the budget
+            runs out. For commissioned work with guaranteed fees, I’d reserve
+            funds before production.
+          </p>
+        </div>
+      </section>
+      <section class="screens" id="product">
+        <div class="story">
+          <div>
+            <h2 data-fa="همان مبلغ از برآورد تا رسید">
+              From estimate to receipt
+            </h2>
+            <p
+              data-fa="سه تصویر از یک اجرای واقعی با حساب‌ها و بازدیدهای آزمایشی. برای دیدن دلیل هر تصمیم، مرحله را انتخاب کنید."
+            >
+              These screens come from one local run with synthetic accounts and
+              view counts. Select a step to inspect the decision.
+            </p>
+            <nav aria-label="Workflow" id="steps">
+              <button aria-pressed="true">
+                <bdi>01</bdi
+                ><span
+                  ><b data-fa="کریتور دستمزد را بررسی می‌کند"
+                    >The creator checks the rate</b
+                  ><small
+                    data-fa="در ۹۹۹ بازدید، دستمزد صفر است و ارسال نیاز به تأیید صریح دارد. با رسیدن به حدنصاب ۱٬۰۰۰، کل بازدیدها محاسبه می‌شوند. در ۲٬۵۰۰ بازدید، ۱۰ دلار پایه و ۶٫۲۵ دلار بابت بازدید، جمعاً ۱۶٫۲۵ دلار می‌شود."
+                    >At 999 views the fee is zero and submission requires
+                    confirmation. At 1,000 the rate applies to every view. At
+                    2,500 the $10 base plus $6.25 in view fees adds up to
+                    $16.25.</small
+                  ></span
+                >
+              </button>
+              <button aria-pressed="false">
+                <bdi>02</bdi
+                ><span
+                  ><b data-fa="برند کسری را می‌بیند"
+                    >The brand sees the shortfall</b
+                  ><small
+                    data-fa="هر دو تب ۱۶٫۲۵ دلار مانده نشان می‌دادند. بعد از اولین تأیید، به جای دو هشدار، یک پیام مبلغ کسری را می‌گوید. افزایش سقف و تأیید ویدیو دو تصمیم جدا هستند."
+                    >Both tabs showed $16.25 available. I replaced two warnings
+                    with one message showing the shortfall and a way to increase
+                    the budget. The brand still decides separately whether to
+                    approve the video.</small
+                  ></span
+                >
+              </button>
+              <button aria-pressed="false">
+                <bdi>03</bdi
+                ><span
+                  ><b data-fa="کریتور رسید را می‌بیند"
+                    >The creator checks the receipt</b
+                  ><small
+                    data-fa="رسید از نرخ و بازدید ثبت‌شده هنگام تأیید ساخته می‌شود. برند پرداخت خارج از سامانه را ثبت می‌کند. هزینهٔ کمپین همان ۱۶٫۲۵ دلار می‌ماند."
+                    >The receipt uses the rates and views saved at approval.
+                    When the brand records an external payment, campaign spend
+                    stays at $16.25.</small
+                  ></span
+                >
+              </button>
+            </nav>
+          </div>
+          <figure>
+            <button id="zoom" aria-haspopup="dialog">
+              <img
+                id="capture"
+                src="../p04/estimate-2500.png"
+                alt="Creator estimate"
+              />
+            </button>
+            <figcaption
+              data-fa="تصویر واقعی برنامه · برای بزرگ‌نمایی انتخاب کنید"
+            >
+              App capture · Select to enlarge
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section id="data">
+        <div class="head">
+          <h2 data-fa="یک تصمیم در یک تراکنش">
+            One decision in one transaction
+          </h2>
+          <a href="../p04/flow.svg" data-fa="باز کردن نمودار"
+            >Open the diagram</a
+          >
+        </div>
+        <div class="flowbox" tabindex="0">
+          <img
+            class="flow"
+            src="../p04/flow.svg"
+            alt="The database locks the campaign before checking the submission, then commits a payout or returns a budget conflict."
+            data-alt="سرور ابتدا کمپین و بعد ارسال را قفل می‌کند و بر اساس مانده یک تعهد ثبت می‌کند یا خطای کمبود بودجه برمی‌گرداند."
+          />
+        </div>
+      </section>
+      <section class="split">
+        <div>
+          <h3 data-fa="چرا غیرفعال کردن دکمه کافی نیست؟">
+            Why a disabled button falls short
+          </h3>
+          <p
+            data-fa="هر تب ممکن است ماندهٔ قدیمی را ببیند. سرور در PostgreSQL اول ردیف کمپین و بعد ویدیو را قفل می‌کند. درخواست بعدی پس از آزاد شدن قفل ماندهٔ فعلی را می‌خواند. تأیید، ثبت تعهد و افزایش هزینه با هم ذخیره می‌شوند."
+          >
+            A tab can hold a stale balance. FastAPI locks the campaign row in
+            PostgreSQL before locking the submission. The next request waits for
+            the current balance. Approval, the payout record and the updated
+            spend commit together.
+          </p>
+        </div>
+        <div>
+          <h3 data-fa="اگر درخواست تکرار شود چه؟">
+            What if a request is retried?
+          </h3>
+          <p
+            data-fa="اگر همان ویدیو قبلاً تأیید شده باشد، سرور نتیجهٔ موجود را برمی‌گرداند. تکرار ثبت پرداخت هم زمان اولیه را حفظ می‌کند. این قاعده جلوی ارسال یک اثر با دو شناسهٔ متفاوت را نمی‌گیرد."
+          >
+            Retrying the same approval returns the existing result. Recording
+            payment again preserves the original timestamp. This protects one
+            submission ID. It cannot identify duplicate content submitted under
+            different IDs.
+          </p>
+        </div>
+      </section>
+      <section class="proof" id="evidence">
+        <h2 data-fa="سه اجرا، هر بار یک تعهد">Three runs, one payout each</h2>
+        <p
+          data-fa="در هر اجرا دو درخواست تأیید واقعی از دو تب مرورگر پشت قفل یک کمپین منتظر ماندند. آزمون پس از مشاهدهٔ هر دو نشست قفل را آزاد کرد. ترتیب برنده تضمین نمی‌شود. در این سه اجرا ویدیوی B زودتر تأیید شد و A در صف ماند."
+        >
+          In each fresh database, two real approval requests from separate
+          browser tabs waited on a campaign lock. The test released it once both
+          sessions were waiting. B won in these runs. The order can change.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th data-fa="اجرا">Run</th>
+              <th data-fa="تأیید">Approved</th>
+              <th data-fa="در صف">In review</th>
+              <th data-fa="هزینه">Spend</th>
+              <th data-fa="مانده">Left</th>
+            </tr>
+          </thead>
+          <tbody id="runs"></tbody>
+        </table>
+        <p
+          data-fa="هر بار یک پاسخ موفق و یک خطای ۴۰۹ ثبت شد. تأیید و ثبت پرداخت هر دو تکرار شدند و هزینه تغییری نکرد. این آزمون، ظرفیت ترافیک یا اثر تجاری را نمی‌سنجد."
+        >
+          Each run returned one success and one HTTP 409. Repeating approval and
+          payment left spend unchanged. This test measures one concurrency
+          scenario. It does not measure throughput or commercial impact.
+        </p>
+        <div class="links">
+          <a href="../p04/results.json" data-fa="خروجی خام آزمون"
+            >Raw test receipts</a
+          ><a href="../p04/evidence.txt" data-fa="کد و منابع شواهد"
+            >Implementation excerpts</a
+          ><a href="../p04/CreatorPulse.mp4" id="direct" data-fa="فایل ویدیو"
+            >Video file</a
+          >
+        </div>
+      </section>
+      <section class="split">
+        <div>
+          <h3 data-fa="سهم من">My role</h3>
+          <p
+            data-fa="مسئله، قواعد محصول و اولویت‌های تجربهٔ برند و کریتور را تعیین کردم. برای پژوهش، ساخت رابط فارسی و انگلیسی، پیاده‌سازی API و اجرای آزمون‌ها از Codex کمک گرفتم."
+          >
+            I defined the problem, product rules and priorities for both roles.
+            I used Codex for research, implementation of the bilingual Next.js
+            interface and FastAPI backend, and test automation.
+          </p>
+        </div>
+        <div>
+          <h3 data-fa="محدودهٔ این نمونه">Scope of the prototype</h3>
+          <p
+            data-fa="کریتور تعداد بازدید را اعلام می‌کند. برنامه به شبکه‌های اجتماعی یا بانک وصل نیست. فهم این پیام‌ها با کاربر واقعی سنجیده نشده است. در آزمون بعدی می‌خواهم ببینم آیا کریتور پیش از ارسال می‌داند که بودجه رزرو نمی‌شود."
+          >
+            Creators report their own views. The app has no social network or
+            banking integration. I haven’t tested these messages with real
+            users. My next question is whether creators understand that
+            submission reserves no funds.
+          </p>
+        </div>
+      </section>
+      <section class="credits">
+        <span
+          data-fa="منابع اعداد و تصاویر در خروجی آزمون و گزیدهٔ کد بالا آمده‌اند. تصویر جلد با هوش مصنوعی تولید شده است."
+          >Figures and captures are documented in the test receipts and code
+          excerpts above. The cover photograph is AI-generated.</span
+        >
+        <a href="../p04/manrope-LICENSE.txt">Manrope</a> ·
+        <a href="../p04/vazirmatn-LICENSE.txt">Vazirmatn</a>
+      </section>
+    </main>
+    <footer>
+      <span dir="ltr">CreatorPulse</span
+      ><a href="#" data-fa="بازگشت به بالا">Back to top</a>
+    </footer>
+    <dialog id="media" aria-label="CreatorPulse">
+      <button id="close" data-fa="بستن">Close</button
+      ><video
+        hidden
+        controls
+        playsinline
+        preload="none"
+        aria-label="CreatorPulse demo"
+      ></video
+      ><img hidden alt="" />
+    </dialog>
+    <script>
+      const proof = {
+        version: 1,
+        terms: {
+          budget_cap: "16.25",
+          payout_model: "tiered_cpm",
+          base_rate: "10.00",
+          cpm_rate: "2.50",
+          min_views_threshold: 1000,
+        },
+        receipts: [
+          {
+            run: 1,
+            checkedAt: "2026-12-21T17:13:35.060Z",
+            estimates: {
+              999: "0.00",
+              1000: "12.50",
+              2500: "16.25",
+            },
+            startingBudget: "16.25",
+            waitingPostgresSessions: 2,
+            videos: [
+              {
+                take: "A",
+                http: 409,
+                state: "submitted",
+                error: "insufficient_budget",
+              },
+              {
+                take: "B",
+                http: 200,
+                state: "approved",
+                error: null,
+              },
+            ],
+            payoutCount: 1,
+            pendingBeforePayment: "16.25",
+            spentAfterPayment: "16.25",
+            remaining: "0.00",
+            creatorPaid: "16.25",
+            repeatApprovalUnchanged: true,
+            repeatPaymentUnchanged: true,
+          },
+          {
+            run: 2,
+            checkedAt: "2026-12-21T17:14:08.197Z",
+            estimates: {
+              999: "0.00",
+              1000: "12.50",
+              2500: "16.25",
+            },
+            startingBudget: "16.25",
+            waitingPostgresSessions: 2,
+            videos: [
+              {
+                take: "A",
+                http: 409,
+                state: "submitted",
+                error: "insufficient_budget",
+              },
+              {
+                take: "B",
+                http: 200,
+                state: "approved",
+                error: null,
+              },
+            ],
+            payoutCount: 1,
+            pendingBeforePayment: "16.25",
+            spentAfterPayment: "16.25",
+            remaining: "0.00",
+            creatorPaid: "16.25",
+            repeatApprovalUnchanged: true,
+            repeatPaymentUnchanged: true,
+          },
+          {
+            run: 3,
+            checkedAt: "2026-12-21T17:14:43.362Z",
+            estimates: {
+              999: "0.00",
+              1000: "12.50",
+              2500: "16.25",
+            },
+            startingBudget: "16.25",
+            waitingPostgresSessions: 2,
+            videos: [
+              {
+                take: "A",
+                http: 409,
+                state: "submitted",
+                error: "insufficient_budget",
+              },
+              {
+                take: "B",
+                http: 200,
+                state: "approved",
+                error: null,
+              },
+            ],
+            payoutCount: 1,
+            pendingBeforePayment: "16.25",
+            spentAfterPayment: "16.25",
+            remaining: "0.00",
+            creatorPaid: "16.25",
+            repeatApprovalUnchanged: true,
+            repeatPaymentUnchanged: true,
+          },
+        ],
+      };
+      const $ = (q) => document.querySelector(q);
+      const tabs = [...document.querySelectorAll("#steps button")];
+      const modal = $("#media"),
+        film = $("video"),
+        photo = $("#media img");
+      let current = 0,
+        fa = false;
+      function screen(i) {
+        current = i;
+        tabs.forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
+        $("#capture").src =
+          "../p04/" + ["estimate-2500", "conflict", "paid"][i] + ".png";
+        $("#capture").alt = tabs[i].querySelector("b").textContent;
+      }
+      function language(persian) {
+        fa = persian;
+        document.documentElement.dir = fa ? "rtl" : "ltr";
+        document.documentElement.lang = fa ? "fa" : "en";
+        document.title = fa
+          ? "کریتورپالس | دو ویدیو، بودجهٔ یک تأیید"
+          : "CreatorPulse — Two videos, one payout";
+        for (const e of document.querySelectorAll("[data-fa]")) {
+          e.dataset.en ??= e.textContent;
+          e.textContent = fa ? e.dataset.fa : e.dataset.en;
+        }
+        for (const e of document.querySelectorAll("[data-alt]")) {
+          e.dataset.english ??= e.alt;
+          e.alt = fa ? e.dataset.alt : e.dataset.english;
+        }
+        $("#steps").setAttribute("aria-label", fa ? "مسیر محصول" : "Workflow");
+        $("#lang").textContent = fa ? "English" : "فارسی";
+        $("#lang").lang = fa ? "en" : "fa";
+        $("#direct").href = "../p04/CreatorPulse" + (fa ? "-fa" : "") + ".mp4";
+        screen(current);
+      }
+      for (const r of proof.receipts) {
+        const row = $("#runs").insertRow();
+        for (const val of [
+          r.run,
+          r.videos.find((v) => v.http === 200).take,
+          r.videos.find((v) => v.http === 409).take,
+          "$" + r.spentAfterPayment,
+          "$" + r.remaining,
+        ]) {
+          const el = document.createElement("bdi");
+          el.dir = "ltr";
+          el.textContent = val;
+          row.insertCell().append(el);
+        }
+      }
+      tabs.forEach((button, i) => (button.onclick = () => screen(i)));
+      $("#lang").onclick = () => language(!fa);
+      $("#zoom").onclick = () => {
+        film.hidden = true;
+        photo.hidden = false;
+        photo.src = $("#capture").src;
+        photo.alt = $("#capture").alt;
+        modal.showModal();
+        modal.scrollTop = 0;
+      };
+      $("#watch").onclick = () => {
+        film.hidden = false;
+        photo.hidden = true;
+        film.src = $("#direct").href;
+        modal.showModal();
+        film.play().catch(() => {});
+      };
+      $("#close").onclick = () => modal.close();
+      modal.onclose = () => film.pause();
+      modal.onclick = (e) => {
+        if (e.target === modal) modal.close();
+      };
+      language(new URLSearchParams(location.search).get("lang") === "fa");
+    </script>
+  </body>
+</html>

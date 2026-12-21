@@ -1,0 +1,335 @@
+CreatorPulse   /   Evidence for the local prototype
+
+The figures in the case study use results.json, captured by frontend/portfolio/run.mjs.
+The 60-second walkthrough animates saved interface captures and test receipts.
+The two simultaneous reviews are real HTTP requests. Their timing was controlled
+by a third transaction holding the campaign row while the test counted waiters.
+
+The selected PNGs are the first run's estimate at 2,500 views, the unsuccessful
+review and the paid receipt. View counts, user identifiers and URLs are synthetic.
+The assigned fee is USD 10.00 + 2,500 / 1,000 x 2.50 = USD 16.25 once the
+1,000-view minimum is reached. The original open submission model does not
+guarantee funding. No actual transfer or third-party verification occurred.
+
+The following excerpts are for inspection. The local source package has the
+application, test fixtures and executable browser test.
+
+
+--- frontend/src/lib/data.ts  (line 115) ---
+
+export function estimate(terms: Terms, views: number) {
+  if (!Number.isInteger(views) || views < 0 || views > 2147483647)
+    throw Error("Invalid view count");
+  if (views < terms.min_views_threshold) return 0n;
+  return (
+    cents(terms.base_rate) +
+    (terms.payout_model === "fixed"
+      ? 0n
+      : (cents(terms.cpm_rate) * BigInt(views) + 500n) / 1000n)
+  );
+}
+
+
+--- frontend/src/components/forms.tsx  (line 357) ---
+
+if (busy || unpaid) return;
+        if (estimate(c, Number(values.reported_views)) === 0n)
+          setUnpaid(values);
+        else submit(values);
+      })}
+    >
+
+
+--- backend/app/submissions.py  (line 113) ---
+
+def lock_for_review(db: DB, id: UUID, user: User) -> tuple[Campaign, Submission]:
+    # All writers needing both rows lock the campaign first. Fetch the submission
+    # only after acquiring that lock so a waiting transaction sees the latest version.
+    scope = (
+        Campaign.brand_id == user.id
+        if user.role == "brand_admin"
+        else Submission.creator_id == user.id
+    )
+    campaign = db.scalar(
+        select(Campaign)
+        .join(Submission)
+        .where(Submission.id == id, scope)
+        .with_for_update(of=Campaign)
+    )
+    if not campaign:
+        raise not_found()
+    sub = db.scalar(
+        select(Submission)
+        .where(Submission.id == id, Submission.campaign_id == campaign.id)
+        .with_for_update()
+    )
+    if not sub:
+        raise not_found()
+    return campaign, sub
+
+
+--- backend/app/submissions.py  (line 156) ---
+
+def review(id: UUID, body: Approval | Feedback, user: Brand, db: DB):
+    campaign, sub = lock_for_review(db, id, user)
+    if sub.status == "approved" and body.status == "approved":
+        return sub
+    if sub.status != "submitted":
+        raise conflict("Only submitted videos can be reviewed.")
+    now = datetime.now(UTC)
+    details = body.model_dump()
+    if isinstance(body, Approval):
+        payout = reserve_payout(db, campaign, sub, now)
+        details.update(
+            payout_id=str(payout.id),
+            amount=str(payout.calculated_amount),
+            payout_status=payout.status,
+        )
+    else:
+        sub.review_feedback = body.review_feedback
+    sub.status = body.status
+    sub.reviewed_at = now
+    record(db, user, sub, body.status, details)
+    db.commit()
+    return sub
+
+
+--- backend/app/payout_engine.py  (line 33) ---
+
+def calculate_payout(
+    *,
+    payout_model: Literal["fixed", "tiered_cpm"],
+    base_rate: Decimal,
+    cpm_rate: Decimal,
+    min_views_threshold: int,
+    reported_views: int,
+    remaining: Decimal,
+) -> Calculation:
+    """Apply the threshold to both models. A qualifying CPM uses all reported views."""
+    for count in (reported_views, min_views_threshold):
+        if type(count) is not int or not 0 <= count <= MAX_VIEWS:
+            raise ValueError("Expected a nonnegative 32-bit view count")
+    for amount in (base_rate, cpm_rate, remaining):
+        if (
+            not isinstance(amount, Decimal)
+            or not amount.is_finite()
+            or not ZERO <= amount <= MAX_MONEY
+            or amount.as_tuple().exponent < -2
+        ):
+            raise ValueError("Expected nonnegative USD amounts with at most two decimal places")
+    if payout_model not in ("fixed", "tiered_cpm") or (payout_model == "fixed" and cpm_rate != 0):
+        raise ValueError("Invalid payout model or CPM rate")
+
+    # Keep all digits through the multiplication, independent of the caller's context.
+    with localcontext(Context(prec=40, rounding=ROUND_HALF_UP)):
+        base_rate = base_rate or ZERO
+        cpm_rate = cpm_rate or ZERO
+        amount = ZERO
+        if reported_views >= min_views_threshold:
+            amount = base_rate
+            if payout_model == "tiered_cpm":
+                amount += cpm_rate * reported_views / 1000
+        amount = amount.quantize(CENT)
+        if amount > remaining:
+            raise InsufficientBudget
+        return Calculation(
+            amount,
+            {
+                "version": "v1",
+                "currency": "USD",
+                "payout_model": payout_model,
+                "base_rate": format(base_rate, ".2f"),
+                "cpm_rate": format(cpm_rate, ".2f"),
+                "min_views_threshold": min_views_threshold,
+                "reported_views": reported_views,
+            },
+        )
+
+
+--- backend/app/payouts.py  (line 31) ---
+
+def reserve_payout(db: Session, campaign: Campaign, sub: Submission, now: datetime) -> Payout:
+    """Caller holds both row locks and owns the enclosing review transaction."""
+    try:
+        result = calculate_payout(
+            payout_model=campaign.payout_model,
+            base_rate=campaign.base_rate,
+            cpm_rate=campaign.cpm_rate,
+            min_views_threshold=campaign.min_views_threshold,
+            reported_views=sub.reported_views,
+            remaining=campaign.budget_cap - campaign.spent_amount,
+        )
+    except InsufficientBudget as exc:
+        raise ApiError(409, "insufficient_budget", "Remaining budget is too low.") from exc
+
+    zero = result.amount == 0
+    payout = Payout(
+        submission_id=sub.id,
+        creator_id=sub.creator_id,
+        calculated_amount=result.amount,
+        formula_snapshot=result.snapshot,
+        status="paid" if zero else "pending",
+        paid_at=now if zero else None,
+        created_at=now,
+    )
+    campaign.spent_amount += result.amount
+    db.add(payout)
+    db.flush()
+    return payout
+
+
+--- backend/app/payouts.py  (line 80) ---
+
+def mark_paid(id: UUID, user: Brand, db: DB):
+    payout = db.scalar(owned_payouts(user.id).where(Payout.id == id).with_for_update(of=Payout))
+    if not payout:
+        raise not_found()
+    if payout.status == "paid":
+        return payout
+    now = datetime.now(UTC)
+    payout.status = "paid"
+    payout.paid_at = now
+    db.add(
+        AuditLog(
+            actor_id=user.id,
+            action="payout.paid",
+            entity_type="payout",
+            entity_id=id,
+            created_at=now,
+            details={
+                "amount": str(payout.calculated_amount),
+                "submission_id": str(payout.submission_id),
+            },
+        )
+    )
+    db.commit()
+    return payout
+
+
+--- frontend/portfolio/gate.py  (line 19) ---
+
+with (
+    engine.begin() as gate,
+    engine.connect().execution_options(isolation_level="AUTOCOMMIT") as monitor,
+):
+    gate.execute(text("SET LOCAL idle_in_transaction_session_timeout = '22s'"))
+    gate.execute(
+        text("SELECT id FROM campaigns WHERE id=:id FOR UPDATE"),
+        {"id": UUID(sys.argv[1])},
+    ).scalar_one()
+    print("locked", flush=True)
+    until = time.monotonic() + 15
+    while time.monotonic() < until:
+        count = monitor.scalar(
+            text("""
+            SELECT count(DISTINCT pid) FROM pg_stat_activity
+            WHERE datname=current_database() AND state='active'
+              AND wait_event_type='Lock' AND query ILIKE '%FOR UPDATE%'
+              AND query ILIKE '%submissions%'
+        """)
+        )
+        if count == 2:
+            print("two-waiters", flush=True)
+            break
+        time.sleep(0.04)
+    else:
+        sys.exit("Both reviews did not reach the lock in time.")
+
+
+--- frontend/portfolio/run.mjs  (line 227) ---
+
+const replies = await race(pages, subs, campaign);
+  assert.deepEqual(replies.map((r) => r.http).sort(), [200, 409]);
+  const winner = replies.findIndex((r) => r.http === 200);
+  const other = 1 - winner;
+  assert.equal(replies[winner].body.id, subs[winner].id);
+  assert.equal(replies[other].body.code, "insufficient_budget");
+  const errorDialog = dialog(pages[other]);
+  await expect(errorDialog.getByRole("alert")).toHaveCount(1);
+  await expect(button(pages[other], "Increase budget")).toBeEnabled();
+  await expect(errorDialog.getByRole("alert")).toContainText(
+    "Not enough budget",
+  );
+  await expect(errorDialog.locator(".badge")).toHaveText("In review");
+  await expect(errorDialog).toContainText("Increase the budget by $16.25");
+  await expect(dialog(pages[winner])).toHaveCount(0);
+  if (run === 1) {
+    copyFileSync(
+      join(output, "before-" + other + ".png"),
+      join(output, "review.png"),
+    );
+    await shot(pages[other], "conflict");
+  }
+
+  const approvals = await get(brand.ctx, "submissions");
+  assert.equal(approvals.length, 2);
+  const states = subs.map(
+    (sub) => approvals.find((s) => s.id === sub.id).status,
+  );
+  assert.equal(states[winner], "approved");
+  assert.equal(states[other], "submitted");
+  const summary = await get(brand.ctx, "analytics/overview");
+  assert.equal(summary.spent_amount, "16.25");
+  assert.equal(summary.remaining, "0.00");
+  assert.equal(summary.approved_views, 2500);
+  const reviewPath = "submissions/" + subs[winner].id + "/review";
+  const payouts = await get(brand.ctx, "payouts");
+  assert.equal(payouts.length, 1);
+  const [payout] = payouts;
+  assert.equal(payout.status, "pending");
+  assert.equal(payout.submission_id, subs[winner].id);
+  assert.equal(payout.calculated_amount, "16.25");
+  assert.equal(
+    (await get(creators[winner].ctx, "analytics/overview")).pending,
+    "16.25",
+  );
+  assert.deepEqual(
+    await patch(brand.ctx, reviewPath, { status: "approved" }),
+    replies[winner].body,
+  );
+  assert.deepEqual(await get(brand.ctx, "payouts"), payouts);
+  const mark = "payouts/" + payout.id + "/mark-paid";
+  const paid = await patch(brand.ctx, mark);
+  assert(paid.paid_at && paid.status === "paid");
+  assert.deepEqual(await patch(brand.ctx, mark), paid);
+  assert.deepEqual(await get(brand.ctx, "payouts"), [paid]);
+  assert.deepEqual(await get(brand.ctx, "analytics/overview"), summary);
+  const income = await get(creators[winner].ctx, "analytics/overview");
+  assert.equal(income.pending, "0.00");
+  assert.equal(income.paid, "16.25");
+  assert.deepEqual(await get(creators[other].ctx, "payouts"), []);
+
+
+--- frontend/e2e/budget.spec.ts  (line 189) ---
+
+const increase = button(brand, "Increase budget", "افزایش بودجه");
+        await increase.scrollIntoViewIfNeeded();
+        await shoot(brand, "conflict");
+        const audit = await new AxeBuilder({ page: brand })
+          .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+          .analyze();
+        expect(
+          audit.violations.map((v) => [v.id, v.nodes.map((n) => n.target)]),
+        ).toEqual([]);
+        await increase.click();
+        const confirm = brand.getByRole("alertdialog");
+        await expect(confirm).toContainText("$20.00");
+        await expect(confirm).toContainText("$32.50");
+        await shoot(brand, "increase");
+        await button(brand, "Cancel", "انصراف").click();
+        await expect(increase).toBeFocused();
+        expect((await readCampaign()).budget_cap).toBe("20.00");
+        await increase.click();
+        await button(brand, "Confirm increase", "تأیید افزایش بودجه").click();
+        await expect(approve).toBeEnabled();
+        await expect(warning).toHaveCount(0);
+        expect(await readCampaign()).toMatchObject({
+          budget_cap: "32.50",
+          spent_amount: "16.25",
+        });
+        expect(
+          (await submissions()).filter((s) => s.status === "submitted"),
+        ).toHaveLength(1);
+        await approve.click();
+        await expect(review).toHaveCount(0);
+        expect((await readCampaign()).spent_amount).toBe("32.50");

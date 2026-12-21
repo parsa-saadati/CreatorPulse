@@ -1,0 +1,88 @@
+[
+  {
+    "name": "fixed",
+    "payout_model": "fixed",
+    "base_rate": "30.00",
+    "cpm_rate": "0.00",
+    "min_views_threshold": 0,
+    "reported_views": 0,
+    "remaining": "30.00",
+    "expected": {
+      "amount": "30.00"
+    }
+  },
+  {
+    "name": "below",
+    "payout_model": "tiered_cpm",
+    "base_rate": "10.00",
+    "cpm_rate": "2.50",
+    "min_views_threshold": 1000,
+    "reported_views": 999,
+    "remaining": "500.00",
+    "expected": {
+      "amount": "0.00"
+    }
+  },
+  {
+    "name": "threshold",
+    "payout_model": "tiered_cpm",
+    "base_rate": "10.00",
+    "cpm_rate": "2.50",
+    "min_views_threshold": 1000,
+    "reported_views": 1000,
+    "remaining": "500.00",
+    "expected": {
+      "amount": "12.50"
+    }
+  },
+  {
+    "name": "above",
+    "payout_model": "tiered_cpm",
+    "base_rate": "10.00",
+    "cpm_rate": "2.50",
+    "min_views_threshold": 1000,
+    "reported_views": 2500,
+    "remaining": "500.00",
+    "expected": {
+      "amount": "16.25"
+    }
+  },
+  {
+    "name": "round_half_up",
+    "payout_model": "tiered_cpm",
+    "base_rate": "0.00",
+    "cpm_rate": "2.50",
+    "min_views_threshold": 0,
+    "reported_views": 2,
+    "remaining": "1.00",
+    "expected": {
+      "amount": "0.01"
+    }
+  },
+  {
+    "name": "short",
+    "payout_model": "tiered_cpm",
+    "base_rate": "10.00",
+    "cpm_rate": "2.50",
+    "min_views_threshold": 1000,
+    "reported_views": 2500,
+    "remaining": "16.24",
+    "expected": {
+      "amount": null,
+      "error": "insufficient_budget"
+    }
+  },
+  {
+    "name": "negative",
+    "payout_model": "fixed",
+    "base_rate": "30.00",
+    "cpm_rate": "0.00",
+    "min_views_threshold": 0,
+    "reported_views": -1,
+    "remaining": "500.00",
+    "expected": {
+      "amount": null,
+      "error": "invalid_input"
+    }
+  }
+]
