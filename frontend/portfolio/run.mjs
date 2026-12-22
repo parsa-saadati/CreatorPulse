@@ -356,7 +356,6 @@ if (publish) {
   const folder = join(root, "docs", "p01");
   mkdirSync(folder, { recursive: true });
   for (const name of [
-    "index.html",
     "results.json",
     "estimate-999.png",
     "estimate-1000.png",
@@ -367,5 +366,6 @@ if (publish) {
   ]) {
     copyFileSync(join(output, name), join(folder, name));
   }
+  render(folder);
 }
 console.log("Verified " + total + " independent run(s). Evidence:", output);
