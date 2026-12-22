@@ -26,8 +26,8 @@ Each **Trail kit** video has 2,500 views. At $10 plus $2.50 per thousand views, 
 
 ### Try it in one minute
 
-1. Open the [brand demo](https://parsa-saadati.github.io/CreatorPulse/demo/) and approve one **Trail kit** video. Open the other to see why it stays in review. Increasing the budget still requires a separate approval.
-2. Open **Payouts**, select the new record and mark it paid. **Switch to creator** in the same tab and open **Earnings** to inspect the receipt.
+1. Open the [brand demo](https://parsa-saadati.github.io/CreatorPulse/demo/) and approve the first **Trail kit** video, **Take A** from **Creator C2A876**. Open the other to see why it stays in review, then close the dialog.
+2. Open **Payouts**, select the new record and mark it paid. **Switch to creator** in the same tab and open **Earnings** to inspect the receipt. The creator workspace belongs to the author of Take A.
 3. Choose **Reset demo**. As a creator, open **Trail kit**, use the sample video and change the views from 2,500 to 999. The estimate drops to zero and the form asks for confirmation before submission.
 
 | Brand · Review the work | Creator · Check the terms |
