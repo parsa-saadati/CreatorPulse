@@ -118,7 +118,7 @@ with ZipFile(out / "CreatorPulse-Portfolio.zip", "w", ZIP_DEFLATED) as z:
         """Extract the entire folder, then open index.html in Chrome or Edge.
 The language button switches the article and the video captions.
 You can also open either captioned MP4 directly from assets.
-The silent films have baked-in captions. VTT files provide the transcripts.
+The films have baked-in captions and original sound effects only. VTT files provide the transcripts.
 All examples are local tests using synthetic accounts. No installation is required.
 
 پوشه را کامل از حالت فشرده خارج کنید و index.html را باز کنید.
