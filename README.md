@@ -4,11 +4,15 @@
 <h1 align="center">CreatorPulse</h1>
 <p align="center">A bilingual workspace for brands and creators to agree on a video fee, review the work and track payment.</p>
 <p align="center">
-  <strong><a href="https://parsa-saadati.github.io/CreatorPulse/">Live site</a></strong> ·
+  <strong><a href="https://parsa-saadati.github.io/CreatorPulse/demo/">Interactive Demo (browser-based demo, no sign-up required)</a></strong>
+</p>
+<p align="center">
+  <a href="https://parsa-saadati.github.io/CreatorPulse/">Product overview</a> ·
   <a href="https://parsa-saadati.github.io/CreatorPulse/demo/">Brand demo</a> ·
   <a href="https://parsa-saadati.github.io/CreatorPulse/demo/?role=creator">Creator demo</a> ·
   <a href="https://parsa-saadati.github.io/CreatorPulse/case/">Engineering case study</a> ·
-  <a href="https://parsa-saadati.github.io/CreatorPulse/case/?lang=fa" lang="fa">مطالعهٔ موردی فارسی</a>
+  <a href="https://parsa-saadati.github.io/CreatorPulse/case/?lang=fa" lang="fa">مطالعهٔ موردی فارسی</a> ·
+  <a href="docs/CreatorPulse-fa.txt" lang="fa">معرفی فارسی پروژه</a>
 </p>
 
 [![CreatorPulse landing page showing the Trail kit campaign and its estimated fee of $16.25](docs/screens/overview.png)](https://parsa-saadati.github.io/CreatorPulse/)
@@ -50,6 +54,10 @@ In [three controlled runs](docs/concurrency-test/results.json), the [test harnes
 
 [Explore the evidence](https://parsa-saadati.github.io/CreatorPulse/case/) · [Transaction diagram](docs/concurrency-test/flow.svg) · [API contract](docs/openapi.yaml) · [CI runs](https://github.com/parsa-saadati/CreatorPulse/actions/workflows/ci.yml)
 
+## Server-side access control
+
+In the full-stack app, FastAPI hashes passwords with Argon2id and validates the session JWT from an HttpOnly cookie. The server checks the user’s role and record ownership in the database so only the campaign’s brand can review submissions or mark payouts as paid, and only the submitting creator can resubmit.
+
 ## Run the full stack
 
 Use Docker Compose with Linux containers. Create the development configuration once from the repository root.
@@ -87,8 +95,12 @@ npm --prefix frontend run demo:p01 -- --once
 
 The Pages tests expect a built export and Chrome. The final command runs the controlled race on a disposable Docker project. [Reproduction notes in Persian](docs/p01/README.md) include expected results and limitations.
 
-## Project scope
+## My role
 
-I defined the product direction, the two roles and the experience priorities. I used Codex for research, implementation, documentation and automated checks. The [cover photograph](docs/visual-assets.md) is AI-generated. The product tour uses footage from the local app with sample accounts. The engineering film replays saved test results. Both use on-screen captions and [original sound effects](frontend/portfolio/sound.py). [English transcript](frontend/public/tour/en.vtt) · [متن فارسی](frontend/public/tour/fa.vtt)
+I defined the problem and business rules, designed the brand and creator workflows, and led the design of the data model, transaction locks and budget checks for concurrent approvals. I used Codex to accelerate implementation, documentation and automated test writing. I personally reviewed the code, validated the payout logic and oversaw the concurrency tests from execution through final verification.
+
+## Media and credits
+
+The [cover photograph](docs/visual-assets.md) is AI-generated. The product tour uses footage from the local app with sample accounts. The engineering film replays saved test results. Both use on-screen captions and [original sound effects](frontend/portfolio/sound.py). [English transcript](frontend/public/tour/en.vtt) · [متن فارسی](frontend/public/tour/fa.vtt)
 
 The public build uses open-source fonts. See the [asset notes](docs/visual-assets.md) for sources. No third-party service key is needed.

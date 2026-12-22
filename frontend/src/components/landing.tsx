@@ -110,8 +110,8 @@ export default function Landing() {
             </div>
             <div className="try-line">
               {fa
-                ? "بدون ثبت‌نام، با دادهٔ آزمایشی."
-                : "Sample data. No sign-up."}{" "}
+                ? "دموی مرورگری با دادهٔ نمونه، بدون ثبت‌نام."
+                : "Browser demo with sample data. No sign-up required."}{" "}
               <Link href="/demo/?role=creator">
                 {fa ? "شروع در نقش کریتور" : "Start as a creator"}
               </Link>

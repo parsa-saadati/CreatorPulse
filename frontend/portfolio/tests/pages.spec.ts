@@ -88,6 +88,20 @@ test("landing, tour, captions and case study work under the deployment path", as
   await expect(p.locator("html")).toHaveAttribute("lang", "fa");
   for (const lang of ["fa", "en"]) {
     if (lang === "en") await p.locator("#lang").click();
+    const demo = p.locator(".demo-link");
+    await expect(demo).toHaveText(
+      lang === "fa"
+        ? "نسخهٔ تعاملی (دموی مرورگری بدون نیاز به ثبت‌نام)"
+        : "Interactive Demo (browser-based demo, no sign-up required)",
+    );
+    await expect(demo).toHaveAttribute(
+      "href",
+      "https://parsa-saadati.github.io/CreatorPulse/demo/",
+    );
+    await expect(p.locator("#data")).toContainText("Argon2id");
+    await expect(
+      p.locator("#evidence a[href='assets/results.json']"),
+    ).toBeVisible();
     await p.locator("#watch").click();
     await expect(p.locator("video")).toHaveAttribute(
       "src",

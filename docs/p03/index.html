@@ -196,6 +196,11 @@
         max-width: 45ch;
         font-size: 18px;
       }
+      .copy .demo-link {
+        margin-top: 18px;
+        font-size: 15px;
+        color: #b7ead9;
+      }
       .hero figure {
         position: relative;
         min-height: 100%;
@@ -348,6 +353,9 @@
       }
       .head h2 {
         margin-bottom: 0;
+      }
+      .flowbox {
+        margin-top: 22px;
       }
       .flow {
         display: block;
@@ -630,6 +638,9 @@
               ></button
             ><a href="#evidence" data-fa="نتیجهٔ آزمون">See the test results</a>
           </div>
+          <a class="demo-link" href="https://parsa-saadati.github.io/CreatorPulse/demo/" data-fa="نسخهٔ تعاملی (دموی مرورگری بدون نیاز به ثبت‌نام)"
+            >Interactive Demo (browser-based demo, no sign-up required)</a
+          >
         </div>
         <figure>
           <img alt="" src="../concurrency-test/coast.webp" />
@@ -759,6 +770,13 @@
             >Open the diagram</a
           >
         </div>
+        <p data-fa="در نسخهٔ فول‌استک، FastAPI گذرواژه‌ها را با Argon2id هش می‌کند و برای احراز هویت، توکن JWT را از کوکی HttpOnly می‌خواند و اعتبار نشست را بررسی می‌کند. سرور نقش کاربر را از پایگاه داده می‌گیرد و مالکیت را هم می‌سنجد تا فقط برند صاحب کمپین بتواند ویدیو را بررسی و پرداخت را ثبت کند و فقط کریتور صاحب ویدیو بتواند آن را دوباره بفرستد.">
+          In the full-stack app, FastAPI hashes passwords with Argon2id and
+          validates the session JWT from an HttpOnly cookie. The server checks
+          the user’s role and record ownership in the database so only the
+          campaign’s brand can review submissions or mark payouts as paid, and
+          only the submitting creator can resubmit.
+        </p>
         <div class="flowbox" tabindex="0">
           <img
             class="flow"
@@ -836,13 +854,15 @@
       </section>
       <section class="split">
         <div>
-          <h3 data-fa="سهم من">My role</h3>
-          <p
-            data-fa="مسئله، قواعد محصول و اولویت‌های تجربهٔ برند و کریتور را تعیین کردم. برای پژوهش، ساخت رابط فارسی و انگلیسی، پیاده‌سازی API و اجرای آزمون‌ها از Codex کمک گرفتم."
-          >
-            I defined the problem, product rules and priorities for both roles.
-            I used Codex for research, implementation of the bilingual Next.js
-            interface and FastAPI backend, and test automation.
+          <h3 data-fa="نقش سازنده">My role</h3>
+          <p data-fa="مسئله، قواعد کسب‌وکار، طراحی تعامل دو نقش، معماری داده و سناریوهای مرزی (از جمله قفل تراکنش و کنترل بودجه) را طراحی و هدایت کردم. در پیاده‌سازی، مستندسازی و نوشتن آزمون‌های خودکار از Codex به‌عنوان ابزار تسریع کدنویسی استفاده کردم و بازبینی کد، اعتبارسنجی منطق مالی و اجرای آزمون‌های هم‌زمانی را شخصاً کنترل و نهایی کردم.">
+            I defined the problem and business rules, designed the brand and
+            creator workflows, and led the design of the data model, transaction
+            locks and budget checks for concurrent approvals. I used Codex to
+            accelerate implementation, documentation and automated test writing.
+            I personally reviewed the code, validated the payout logic and
+            oversaw the concurrency tests from execution through final
+            verification.
           </p>
         </div>
         <div>
