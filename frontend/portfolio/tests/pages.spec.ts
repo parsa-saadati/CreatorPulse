@@ -48,6 +48,21 @@ function controls(p: Page) {
   };
   return { button, nav, trail };
 }
+async function checkPlayback(p: Page, seconds: number) {
+  const movie = p.locator("video");
+  await expect
+    .poll(() => movie.evaluate((v: HTMLVideoElement) => v.duration))
+    .toBe(seconds);
+  await expect
+    .poll(() => movie.evaluate((v: HTMLVideoElement) => v.currentTime))
+    .toBeGreaterThan(0.25);
+  await movie.evaluate((v: HTMLVideoElement) => {
+    v.currentTime = v.duration - 1;
+  });
+  await expect
+    .poll(() => movie.evaluate((v: HTMLVideoElement) => v.ended))
+    .toBe(true);
+}
 test("landing, tour, captions and case study work under the deployment path", async ({
   page: p,
 }) => {
@@ -64,20 +79,25 @@ test("landing, tour, captions and case study work under the deployment path", as
       "src",
       new RegExp("/tour/" + lang + ".mp4$"),
     );
-    await expect
-      .poll(() => movie.evaluate((v) => (v as HTMLVideoElement).duration))
-      .toBe(75);
+    await expect(movie.locator("track")).toHaveAttribute("srclang", lang);
+    await checkPlayback(p, 75);
     await p.keyboard.press("Escape");
   }
   await audit(p);
   await p.locator(".deep a").click();
   await expect(p.locator("html")).toHaveAttribute("lang", "fa");
-  await p.locator("#watch").click();
-  await expect
-    .poll(() =>
-      p.locator("video").evaluate((v) => (v as HTMLVideoElement).duration),
-    )
-    .toBe(60);
+  for (const lang of ["fa", "en"]) {
+    if (lang === "en") await p.locator("#lang").click();
+    await p.locator("#watch").click();
+    await expect(p.locator("video")).toHaveAttribute(
+      "src",
+      new RegExp(
+        lang === "fa" ? "/CreatorPulse-fa\\.mp4$" : "/CreatorPulse\\.mp4$",
+      ),
+    );
+    await checkPlayback(p, 60);
+    await p.keyboard.press("Escape");
+  }
 });
 test("two tabs, independent budgets, repeatable reset and explicit approval", async ({
   page: p,

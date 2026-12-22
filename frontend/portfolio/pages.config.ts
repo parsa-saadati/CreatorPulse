@@ -1,18 +1,24 @@
 import { defineConfig } from "@playwright/test";
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "/CreatorPulse";
 const port = process.env.PREVIEW_PORT || "33627";
-const baseURL = "http://127.0.0.1:" + port + base + "/";
+const live = process.env.PAGES_URL;
+const baseURL = live
+  ? new URL(live.replace(/\/+$/, "") + "/").href
+  : "http://127.0.0.1:" + port + base + "/";
 export default defineConfig({
   testDir: "./tests",
   outputDir: ".preview/pages-results",
   workers: 1,
   timeout: 60000,
-  webServer: {
-    command: "node scripts/preview.mjs",
-    cwd: process.cwd(),
-    url: baseURL,
-    reuseExistingServer: !process.env.CI,
-  },
+  expect: { timeout: live ? 15000 : 5000 },
+  webServer: live
+    ? undefined
+    : {
+        command: "node scripts/preview.mjs",
+        cwd: process.cwd(),
+        url: baseURL,
+        reuseExistingServer: !process.env.CI,
+      },
   use: {
     baseURL,
     channel: process.env.PW_CHANNEL || "chrome",

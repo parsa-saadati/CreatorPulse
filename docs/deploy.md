@@ -27,6 +27,16 @@ npm.cmd run preview:pages
 
 The preview serves the generated files at [the project URL](http://127.0.0.1:33627/CreatorPulse/). The test runner starts a temporary server if the preview is stopped. Set `PREVIEW_PORT` to use another port.
 
+## Check the live release
+
+Set `PAGES_URL` to the published project URL to skip the preview server and run the same six tests against GitHub Pages. Run this from the repository root with Chrome and the frontend dependencies installed.
+
+```sh
+PAGES_URL=https://parsa-saadati.github.io/CreatorPulse/ npm --prefix frontend run test:pages
+```
+
+In PowerShell set `$env:PAGES_URL = "https://parsa-saadati.github.io/CreatorPulse/"`, run `npm.cmd --prefix frontend run test:pages` and then use `Remove-Item Env:PAGES_URL` to return to local testing. The suite uses isolated browser contexts. It checks both roles, fee approval, paid receipts, resets, independent tabs and the start and end of each film in desktop and mobile layouts.
+
 ## Boundaries and assets
 
 - The visitor simulation uses session storage. A reload in the same tab keeps the example, unless storage is unavailable. Reset restores both roles. Sample deadlines are relative to the start of the visit, and an old saved example is replaced on a fresh page load after seven days.
