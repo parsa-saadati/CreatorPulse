@@ -7,13 +7,13 @@
     <style>
       @font-face {
         font-family: Manrope;
-        src: url(../p04/manrope.woff2);
+        src: url(../concurrency-test/manrope.woff2);
         font-weight: 200 800;
         font-display: swap;
       }
       @font-face {
         font-family: Vazir;
-        src: url(../p04/vazirmatn.woff2);
+        src: url(../concurrency-test/vazirmatn.woff2);
         font-weight: 100 900;
         font-display: swap;
       }
@@ -632,7 +632,7 @@
           </div>
         </div>
         <figure>
-          <img alt="" src="../p04/coast.webp" />
+          <img alt="" src="../concurrency-test/coast.webp" />
           <figcaption data-fa="کمپین آزمایشی Trail kit · اجرای محلی">
             Trail kit campaign · Local prototype
           </figcaption>
@@ -738,7 +738,7 @@
             <button id="zoom" aria-haspopup="dialog">
               <img
                 id="capture"
-                src="../p04/estimate-2500.png"
+                src="../concurrency-test/estimate-2500.png"
                 alt="Creator estimate"
               />
             </button>
@@ -755,14 +755,14 @@
           <h2 data-fa="یک تصمیم در یک تراکنش">
             One decision in one transaction
           </h2>
-          <a href="../p04/flow.svg" data-fa="باز کردن نمودار"
+          <a href="../concurrency-test/flow.svg" data-fa="باز کردن نمودار"
             >Open the diagram</a
           >
         </div>
         <div class="flowbox" tabindex="0">
           <img
             class="flow"
-            src="../p04/flow.svg"
+            src="../concurrency-test/flow.svg"
             alt="The database locks the campaign before checking the submission, then commits a payout or returns a budget conflict."
             data-alt="سرور ابتدا کمپین و بعد ارسال را قفل می‌کند و بر اساس مانده یک تعهد ثبت می‌کند یا خطای کمبود بودجه برمی‌گرداند."
           />
@@ -825,11 +825,11 @@
           scenario. It does not measure throughput or commercial impact.
         </p>
         <div class="links">
-          <a href="../p04/results.json" data-fa="خروجی خام آزمون"
+          <a href="../concurrency-test/results.json" data-fa="خروجی خام آزمون"
             >Raw test receipts</a
-          ><a href="../p04/evidence.txt" data-fa="کد و منابع شواهد"
+          ><a href="../concurrency-test/evidence.txt" data-fa="کد و منابع شواهد"
             >Implementation excerpts</a
-          ><a href="../p04/CreatorPulse.mp4" id="direct" data-fa="فایل ویدیو"
+          ><a href="../concurrency-test/CreatorPulse.mp4" id="direct" data-fa="فایل ویدیو"
             >Video file</a
           >
         </div>
@@ -863,8 +863,8 @@
           >Figures and captures are documented in the test receipts and code
           excerpts above. The cover photograph is AI-generated.</span
         >
-        <a href="../p04/manrope-LICENSE.txt">Manrope</a> ·
-        <a href="../p04/vazirmatn-LICENSE.txt">Vazirmatn</a>
+        <a href="../concurrency-test/manrope-LICENSE.txt">Manrope</a> ·
+        <a href="../concurrency-test/vazirmatn-LICENSE.txt">Vazirmatn</a>
       </section>
     </main>
     <footer>
@@ -1002,7 +1002,7 @@
         current = i;
         tabs.forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
         $("#capture").src =
-          "../p04/" + ["estimate-2500", "conflict", "paid"][i] + ".png";
+          "../concurrency-test/" + ["estimate-2500", "conflict", "paid"][i] + ".png";
         $("#capture").alt = tabs[i].querySelector("b").textContent;
       }
       function language(persian) {
@@ -1023,7 +1023,7 @@
         $("#steps").setAttribute("aria-label", fa ? "مسیر محصول" : "Workflow");
         $("#lang").textContent = fa ? "English" : "فارسی";
         $("#lang").lang = fa ? "en" : "fa";
-        $("#direct").href = "../p04/CreatorPulse" + (fa ? "-fa" : "") + ".mp4";
+        $("#direct").href = "../concurrency-test/CreatorPulse" + (fa ? "-fa" : "") + ".mp4";
         screen(current);
       }
       for (const r of proof.receipts) {

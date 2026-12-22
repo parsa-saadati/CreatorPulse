@@ -6,7 +6,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 root = Path(__file__).resolve().parents[2]
-assets = root / "docs/p04"
+assets = root / "docs/concurrency-test"
 out = root / "output"
 out.mkdir(exist_ok=True)
 scenario = json.loads((assets / "results.json").read_text(encoding="utf-8"))
@@ -93,7 +93,7 @@ def put(z, name, body):
 
 
 with ZipFile(out / "CreatorPulse-Portfolio.zip", "w", ZIP_DEFLATED) as z:
-    put(z, "index.html", page.replace("../p04/", "assets/"))
+    put(z, "index.html", page.replace("../concurrency-test/", "assets/"))
     for name in (
         "CreatorPulse.mp4",
         "CreatorPulse-fa.mp4",
@@ -227,7 +227,7 @@ with ZipFile(out / "CreatorPulse-Local.zip", "w", ZIP_DEFLATED) as z:
                 )
             elif name == "frontend/portfolio/replay.html":
                 data = re.sub(r"@font-face\s*\{\s*font-family: M;[^}]+\}", "", data.decode("utf-8"))
-                data = data.replace("../p03/index.html", "../../README.md").replace("../p04/", "../../frontend/public/case/assets/").replace(
+                data = data.replace("../p03/index.html", "../../README.md").replace("../concurrency-test/", "../../frontend/public/case/assets/").replace(
                     'href="README.md"', 'href="../../README.md"'
                 )
             put(z, name, data)

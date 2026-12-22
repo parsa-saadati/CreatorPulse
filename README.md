@@ -46,9 +46,9 @@ Reserving funds on submission would let unreviewed work exhaust a budget. Creato
 | Spend the remaining balance once | [FastAPI checks ownership](backend/app/submissions.py) and locks the campaign before the submission. PostgreSQL commits the decision, rate snapshot and spend together. The second approval sees the new balance and receives HTTP 409. |
 | Keep retries safe | [Payout handling](backend/app/payouts.py) preserves the existing record when approval or payment is repeated. |
 
-In [three controlled runs](docs/p04/results.json), the [test harness](frontend/portfolio/run.mjs) held both PostgreSQL sessions at a [row lock](frontend/portfolio/gate.py). Each run ended with one payout, $16.25 spent and $0.00 remaining. This checks a specific race with synthetic data. Production throughput remains unmeasured.
+In [three controlled runs](docs/concurrency-test/results.json), the [test harness](frontend/portfolio/run.mjs) held both PostgreSQL sessions at a [row lock](frontend/portfolio/gate.py). Each run ended with one payout, $16.25 spent and $0.00 remaining. This checks a specific race with synthetic data. Production throughput remains unmeasured.
 
-[Explore the evidence](https://parsa-saadati.github.io/CreatorPulse/case/) · [Transaction diagram](docs/p04/flow.svg) · [API contract](docs/openapi.yaml) · [CI runs](https://github.com/parsa-saadati/CreatorPulse/actions/workflows/ci.yml)
+[Explore the evidence](https://parsa-saadati.github.io/CreatorPulse/case/) · [Transaction diagram](docs/concurrency-test/flow.svg) · [API contract](docs/openapi.yaml) · [CI runs](https://github.com/parsa-saadati/CreatorPulse/actions/workflows/ci.yml)
 
 ## Run the full stack
 

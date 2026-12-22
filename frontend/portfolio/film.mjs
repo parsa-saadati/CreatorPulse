@@ -8,8 +8,8 @@ import { join } from "node:path";
 import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 const root = fileURLToPath(new URL("../../", import.meta.url));
-const dir = join(root, "docs/p04");
-const out = join(root, "frontend/.preview/p04");
+const dir = join(root, "docs/concurrency-test");
+const out = join(root, "frontend/.preview/concurrency-test");
 const preview = process.argv.includes("--preview");
 mkdirSync(out, { recursive: true });
 const proof = JSON.parse(readFileSync(join(dir, "results.json"), "utf8"));
@@ -114,7 +114,7 @@ try {
       type +
       ";base64," +
       readFileSync(
-        join(root, "docs", name === "coast" ? "p04" : "p01", name + "." + type),
+        join(root, "docs", name === "coast" ? "concurrency-test" : "p01", name + "." + type),
         "base64",
       );
   }

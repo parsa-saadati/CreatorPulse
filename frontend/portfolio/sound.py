@@ -83,5 +83,5 @@ if __name__ == "__main__":
     for lang in ("en", "fa"):
         mix(ROOT / f"frontend/public/tour/{lang}.mp4", TOUR.split())
         suffix = "-fa" if lang == "fa" else ""
-        mix(ROOT / f"docs/p04/CreatorPulse{suffix}.mp4", CASE.split())
+        mix(ROOT / f"docs/concurrency-test/CreatorPulse{suffix}.mp4", CASE.split())
 
