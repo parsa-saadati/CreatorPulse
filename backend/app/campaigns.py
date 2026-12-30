@@ -19,7 +19,7 @@ from sqlalchemy import and_, func, or_, select
 from app.auth import Brand, CurrentUser
 from app.db import DB
 from app.errors import ApiError, conflict, not_found
-from app.models import AuditLog, Campaign, Submission
+from app.models import AuditLog, Campaign, Submission, User
 
 router = APIRouter(prefix="/campaigns", tags=["Campaigns"])
 TRANSITIONS = {
@@ -130,17 +130,21 @@ def validate_terms(campaign: Campaign) -> None:
         raise ApiError(422, "invalid_input", "Use a positive budget and zero CPM for fixed rates.")
 
 
-def discoverable():
-    return and_(Campaign.status == "active", Campaign.deadline > func.now())
+def workspace(user: User):
+    return Campaign.brand_id.in_(select(User.id).where(User.workspace_id == user.workspace_id))
 
 
-def visible_to_creator(creator_id: UUID):
+def discoverable(user: User):
+    return and_(workspace(user), Campaign.status == "active", Campaign.deadline > func.now())
+
+
+def visible_to_creator(user: User):
     participated = (
         select(Submission.id)
-        .where(Submission.campaign_id == Campaign.id, Submission.creator_id == creator_id)
+        .where(Submission.campaign_id == Campaign.id, Submission.creator_id == user.id)
         .exists()
     )
-    return or_(discoverable(), participated)
+    return or_(discoverable(user), and_(workspace(user), participated))
 
 
 @router.post("", status_code=201, response_model=CampaignView)
@@ -164,7 +168,7 @@ def create_campaign(body: CreateCampaign, user: Brand, db: DB):
 
 @router.get("", response_model=list[CampaignView], response_model_exclude_none=True)
 def list_campaigns(user: CurrentUser, db: DB):
-    scope = Campaign.brand_id == user.id if user.role == "brand_admin" else discoverable()
+    scope = Campaign.brand_id == user.id if user.role == "brand_admin" else discoverable(user)
     rows = db.scalars(
         select(Campaign).where(scope).order_by(Campaign.created_at.desc(), Campaign.id)
     )
@@ -176,7 +180,7 @@ def get_campaign(id: UUID, user: CurrentUser, db: DB):
     if user.role == "brand_admin":
         scope = Campaign.brand_id == user.id
     else:
-        scope = visible_to_creator(user.id)
+        scope = visible_to_creator(user)
     campaign = db.scalar(select(Campaign).where(Campaign.id == id, scope))
     if not campaign:
         raise not_found()

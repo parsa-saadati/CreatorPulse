@@ -3,10 +3,12 @@ from pathlib import Path
 from typing import Annotated, Literal, Self
 
 from fastapi import Depends, Request
-from pydantic import SecretStr, model_validator
+from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy import URL, Engine, create_engine
+from sqlalchemy.engine import make_url
 from sqlalchemy.orm import Session
+from sqlalchemy.pool import NullPool
 
 LOCAL_ORIGINS = ",".join(
     f"http://{host}:{port}" for host in ("localhost", "127.0.0.1") for port in (3000, 8000)
@@ -23,6 +25,7 @@ class Settings(BaseSettings):
     postgres_user: str = "creatorpulse"
     postgres_db: str = "creatorpulse"
     postgres_password: SecretStr
+    managed_url: SecretStr | None = Field(None, validation_alias="DATABASE_URL")
     postgres_host: str = "127.0.0.1"
     postgres_port: int = 55432
     app_env: Literal["development", "production"] = "development"
@@ -46,6 +49,10 @@ class Settings(BaseSettings):
         return self
 
     def database_url(self) -> URL:
+        if self.managed_url:
+            return make_url(self.managed_url.get_secret_value()).set(
+                drivername="postgresql+psycopg"
+            )
         return URL.create(
             "postgresql+psycopg",
             username=self.postgres_user,
@@ -57,6 +64,14 @@ class Settings(BaseSettings):
 
 
 def make_engine(settings: Settings) -> Engine:
+    if settings.managed_url:
+        # Neon handles pooling. Don't retain sockets between function invocations.
+        return create_engine(
+            settings.database_url(),
+            hide_parameters=True,
+            poolclass=NullPool,
+            connect_args={"connect_timeout": 12, "prepare_threshold": None},
+        )
     return create_engine(
         settings.database_url(),
         hide_parameters=True,

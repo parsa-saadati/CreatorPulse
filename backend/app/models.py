@@ -36,12 +36,20 @@ class User(Record):
     __tablename__ = "users"
     __table_args__ = (
         CheckConstraint("role IN ('brand_admin','creator')", name="valid_role"),
-        Index("one_demo_per_role", "role", unique=True, postgresql_where=text("is_demo")),
+        Index(
+            "one_demo_per_role",
+            "role",
+            unique=True,
+            postgresql_where=text("is_demo AND workspace_id IS NULL"),
+        ),
+        UniqueConstraint("workspace_id", "role", name="workspace_role"),
+        CheckConstraint("workspace_id IS NULL OR is_demo", name="guest_workspace"),
     )
     email: Mapped[str] = mapped_column(String(254), unique=True)
     full_name: Mapped[str] = mapped_column(String(120))
     password_hash: Mapped[str]
     role: Mapped[str]
+    workspace_id: Mapped[UUID | None]
     is_demo: Mapped[bool] = mapped_column(server_default=text("false"))
 
 

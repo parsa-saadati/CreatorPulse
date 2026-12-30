@@ -86,7 +86,7 @@ def record(db: DB, actor: User, sub: Submission, action: str, details: dict) -> 
 def submit(id: UUID, body: Submit, user: Creator, db: DB):
     # Serialize with campaign edits, including a pause or a change to the initial terms.
     campaign = db.scalar(
-        select(Campaign).where(Campaign.id == id, visible_to_creator(user.id)).with_for_update()
+        select(Campaign).where(Campaign.id == id, visible_to_creator(user)).with_for_update()
     )
     if not campaign:
         raise not_found()

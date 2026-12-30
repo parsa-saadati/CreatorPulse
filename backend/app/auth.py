@@ -15,6 +15,7 @@ from sqlalchemy.dialects.postgresql import insert
 from app.db import DB
 from app.errors import ApiError
 from app.models import AuditLog, User
+from app.seed import GUEST_LIFETIME, guest_pair
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 COOKIE = "cp_session"
@@ -86,6 +87,8 @@ def current_user(
             .exists()
         )
         user = db.scalar(select(User).where(User.id == uid, ~revoked))
+        if user and user.workspace_id and user.created_at + GUEST_LIFETIME <= datetime.now(UTC):
+            raise ApiError(401, "unauthenticated", "Demo session expired.")
         if user and (not user.is_demo or request.app.state.settings.demo_enabled):
             return user
     raise ApiError(401, "unauthenticated", "Sign in to continue.")
@@ -189,7 +192,22 @@ def login(body: Login, request: Request, response: Response, db: DB):
 def demo_login(body: Demo, request: Request, response: Response, db: DB):
     request.app.state.demo_limits.check(body.role)
     if request.app.state.settings.demo_enabled:
-        user = db.scalar(select(User).where(User.role == body.role, User.is_demo))
+        workspace_id = None
+        if request.app.state.settings.app_env == "production":
+            try:
+                account = current_user(request, db, request.cookies.get(COOKIE))
+            except ApiError as exc:
+                if exc.status != 401:
+                    raise
+            else:
+                workspace_id = account.workspace_id
+            if workspace_id is None:
+                return start_session(request, response, db, guest_pair(db, body.role))
+        user = db.scalar(
+            select(User).where(
+                User.role == body.role, User.is_demo, User.workspace_id == workspace_id
+            )
+        )
         if user:
             return start_session(request, response, db, user)
     raise ApiError(403, "demo_disabled", "Demo login is disabled.")
