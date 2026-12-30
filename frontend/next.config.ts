@@ -6,7 +6,7 @@ const apiOrigin = new URL(
 
 const nextConfig: NextConfig = {
   turbopack: { root: process.cwd() },
-  output: "standalone",
+  output: process.env.VERCEL ? undefined : "standalone",
   poweredByHeader: false,
   async headers() {
     return [
@@ -30,6 +30,7 @@ const nextConfig: NextConfig = {
     ];
   },
   async rewrites() {
+    if (process.env.VERCEL) return [];
     return [{ source: "/api/:path*", destination: `${apiOrigin}/api/:path*` }];
   },
 };

@@ -5,7 +5,7 @@ import { ConfirmAction } from "./earnings";
 import { useLocale } from "@/lib/locale";
 import { resetDemo } from "@/lib/sandbox";
 import { toast } from "sonner";
-export function Guide({ brand }: { brand: boolean }) {
+export function Guide({ brand, live }: { brand: boolean; live: boolean }) {
   const { fa, t } = useLocale();
   const [confirm, setConfirm] = useState(false);
   const cache = useQueryClient();
@@ -14,7 +14,13 @@ export function Guide({ brand }: { brand: boolean }) {
     <section className="visitor-guide">
       <div>
         <strong>
-          {fa ? "دموی مستقل در این تب" : "Interactive demo in this tab"}
+          {live
+            ? fa
+              ? "دموی اختصاصی شما"
+              : "Your private demo"
+            : fa
+              ? "دموی مستقل در این تب"
+              : "Interactive demo in this tab"}
         </strong>
         <p>
           {brand
@@ -26,19 +32,25 @@ export function Guide({ brand }: { brand: boolean }) {
               : "Open a brief and use the sample video. Switch to the brand to review it."}
         </p>
         <small>
-          {fa
-            ? "داده‌ها آزمایشی‌اند و به سرور ارسال نمی‌شوند."
-            : "Simulated data stays in this tab. No live API or transfers."}
+          {live
+            ? fa
+              ? "این دمو تا ۸ ساعت روی سرور در دسترس است. برای شروع دوباره خارج شو. فقط دادهٔ آزمایشی وارد کن. پولی جابه‌جا نمی‌شود."
+              : "Available for up to 8 hours on the server. Sign out to start over. Use sample data only. No money moves."
+            : fa
+              ? "داده‌ها آزمایشی‌اند و به سرور ارسال نمی‌شوند."
+              : "Simulated data stays in this tab. No live API or transfers."}
         </small>
       </div>
-      <button
-        className="text-btn"
-        ref={button}
-        onClick={() => setConfirm(true)}
-      >
-        <RotateCcw />
-        {fa ? "بازنشانی دمو" : "Reset demo"}
-      </button>
+      {!live && (
+        <button
+          className="text-btn"
+          ref={button}
+          onClick={() => setConfirm(true)}
+        >
+          <RotateCcw />
+          {fa ? "بازنشانی دمو" : "Reset demo"}
+        </button>
+      )}
       {confirm ? (
         <ConfirmAction
           title={fa ? "دمو از اول شروع شود؟" : "Start over?"}

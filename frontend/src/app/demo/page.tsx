@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Toaster } from "sonner";
 import { Loading } from "@/components/ui";
 import Studio from "@/components/studio";
+import Page from "../page";
 import { visitor } from "@/lib/sandbox";
 function Visitor() {
   const router = useRouter();
@@ -33,6 +34,7 @@ function Visitor() {
   );
 }
 export default function Demo() {
+  if (process.env.NEXT_PUBLIC_LIVE_DEMO === "1") return <Page />;
   return (
     <Suspense fallback={<Loading />}>
       <Visitor />

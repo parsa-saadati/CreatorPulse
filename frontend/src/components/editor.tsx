@@ -182,7 +182,14 @@ export default function Editor({
     campaign
   )
     content = (
-      <VideoForm sandbox={sandbox} {...actions} campaign={campaign} sub={sub} />
+      <VideoForm
+        sandbox={
+          sandbox || (user.is_demo && process.env.NEXT_PUBLIC_LIVE_DEMO === "1")
+        }
+        {...actions}
+        campaign={campaign}
+        sub={sub}
+      />
     );
   else if (task.kind === "pay" && payout && sub && campaign)
     content = (

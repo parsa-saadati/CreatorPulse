@@ -242,7 +242,10 @@ export default function Studio({
               ) : null}
             </div>
           </div>
-          {sandbox ? <Guide brand={brand} /> : null}
+          {sandbox ||
+          (user.is_demo && process.env.NEXT_PUBLIC_LIVE_DEMO === "1") ? (
+            <Guide brand={brand} live={!sandbox} />
+          ) : null}
           {error ? (
             <Problem retry={() => query.refetch()} detail={message(error)} />
           ) : data ? (

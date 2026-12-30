@@ -7,7 +7,7 @@ import {
   useMutation,
   useQuery,
 } from "@tanstack/react-query";
-import { useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import dynamic from "next/dynamic";
 import { Toaster, toast } from "sonner";
 import { api, ApiError, message } from "@/lib/api";
@@ -94,6 +94,22 @@ function Session({ cache }: { cache: QueryClient }) {
       ch.close();
     };
   }, [cache]);
+  const path = usePathname();
+  const liveEntry =
+    process.env.NEXT_PUBLIC_LIVE_DEMO === "1" &&
+    (path === "/demo" || path === "/demo/");
+  const started = useRef(false);
+  const role = params.get("role") === "creator" ? "creator" : "brand_admin";
+  const enter = () => auth.mutate({ path: "demo-login", body: { role } });
+  useEffect(() => {
+    if (!liveEntry || !session.isSuccess || started.current) return;
+    started.current = true;
+    if (session.data && (!session.data.is_demo || session.data.role === role)) {
+      router.replace("/");
+    } else {
+      enter();
+    }
+  });
   if (session.isPending) return <Loading />;
   if (session.error)
     return (
@@ -101,6 +117,12 @@ function Session({ cache }: { cache: QueryClient }) {
         retry={() => session.refetch()}
         detail={message(session.error)}
       />
+    );
+  if (liveEntry)
+    return auth.error ? (
+      <Problem retry={enter} detail={message(auth.error)} />
+    ) : (
+      <Loading />
     );
   if (!session.data && !params.has("register") && !params.has("login"))
     return <Landing />;

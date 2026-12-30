@@ -1,0 +1,17 @@
+**/.env*
+**/.venv
+**/__pycache__
+**/.next
+**/.preview
+**/node_modules
+**/*.log
+**/test-results
+**/playwright-report
+frontend/out
+frontend/src/assets/MorabbaVF.woff2
+frontend/src/app/local-font.css
+output
+docs/*
+!docs/payout-cases.json
+.git
+.github

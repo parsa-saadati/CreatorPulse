@@ -47,7 +47,14 @@ export default function Landing() {
             <Link className="signin-link" href="/?login=1">
               {t("Sign in")}
             </Link>
-          ) : null}
+          ) : (
+            <a
+              className="signin-link"
+              href="https://creatorpulse-ten.vercel.app/"
+            >
+              {fa ? "نسخهٔ فول‌استک" : "Full-stack app"}
+            </a>
+          )}
         </div>
       </header>
       <main id="main">
@@ -109,9 +116,13 @@ export default function Landing() {
               </Dialog.Root>
             </div>
             <div className="try-line">
-              {fa
-                ? "دموی مرورگری با دادهٔ نمونه، بدون ثبت‌نام."
-                : "Browser demo with sample data. No sign-up required."}{" "}
+              {process.env.NEXT_PUBLIC_LIVE_DEMO === "1"
+                ? fa
+                  ? "دموی اختصاصی با دادهٔ آزمایشی روی سرور، بدون ثبت‌نام."
+                  : "Private demo with sample data on the server. No sign-up required."
+                : fa
+                  ? "دموی مرورگری با دادهٔ نمونه، بدون ثبت‌نام."
+                  : "Browser demo with sample data. No sign-up required."}{" "}
               <Link href="/demo/?role=creator">
                 {fa ? "شروع در نقش کریتور" : "Start as a creator"}
               </Link>
