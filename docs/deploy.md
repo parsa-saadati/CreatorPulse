@@ -1,6 +1,19 @@
 # Publish the portfolio
 
-The Pages edition contains the bilingual landing page, an interactive tab-local demo, the 75-second tour and the engineering case study with a separate 60-second walkthrough. Only `frontend/out` is deployed. The API and database stay in the Docker edition. No API key, development database password or Vercel account is needed for Pages.
+The Pages edition contains the bilingual landing page, an interactive tab-local demo, the 75-second tour and the engineering case study with a separate 60-second walkthrough. Only `frontend/out` is deployed. The API and database run separately on Vercel and Neon, or locally in Docker. No API key, development database password or Vercel account is needed for Pages.
+
+## Vercel
+
+[Production](https://creatorpulse-ten.vercel.app/) · [Brand](https://creatorpulse-ten.vercel.app/demo) · [Creator](https://creatorpulse-ten.vercel.app/demo?role=creator) · [Service status](https://creatorpulse-ten.vercel.app/status)
+
+The project uses [Vercel Services](https://vercel.com/docs/services) (beta). The root [configuration](../vercel.json) routes `/api/*` to FastAPI and the other paths to Next.js. The Python build runs the locked Alembic migrations before traffic switches. Use backward-compatible migrations because rolling back application code does not undo a database change.
+
+1. Use a Vercel project rooted at the repository root. Connect Neon Postgres to Production and keep its injected `DATABASE_URL` and `POSTGRES_PASSWORD` server-side. The driver uses the pooled URL with client pooling and automatic prepared statements disabled.
+2. Set `APP_ENV=production`, `ALLOWED_ORIGINS` to the canonical HTTPS origin without a trailing slash, and a random, sensitive `JWT_SECRET` of at least 32 bytes. Enable both `DEMO_ENABLED=true` and `NEXT_PUBLIC_LIVE_DEMO=1` for the public portfolio. Keep `NEXT_PUBLIC_STATIC` unset. Do not share production credentials with preview builds.
+3. Deploy a clean checkout from the repository root with `vercel deploy --prod` after linking the intended team and project. Include `docs/payout-cases.json` for the frontend type check. This release is manual. GitHub Actions publishes the separate Pages site.
+4. Check `/api/v1/health` for a connected database and `/status` for all three services. Open `/demo` in two independent browser profiles. Approve one Trail kit video, refresh, then switch to Creator to check the fee. The other profile should still have two pending Trail kit videos.
+
+In production, a new guest gets two synthetic accounts and a private dataset. The API derives the workspace from a valid session. Signing out ends access. Guest access expires eight hours after creation even across role changes. New workspaces trigger cleanup in batches of up to ten after a five-minute grace period. Idle deployments may retain expired rows longer. The cap is 500 guest pairs. Registered accounts are separate and persist. Login throttling is per process. Use synthetic data for this portfolio and monitor provider quotas.
 
 ## GitHub Actions
 

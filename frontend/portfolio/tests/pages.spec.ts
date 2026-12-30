@@ -68,6 +68,10 @@ test("landing, tour, captions and case study work under the deployment path", as
 }) => {
   await p.goto("./");
   await expect(p.getByText("Sign in")).toHaveCount(0);
+  await expect(p.getByRole("link", { name: "Full-stack app" })).toHaveAttribute(
+    "href",
+    "https://creatorpulse-ten.vercel.app/",
+  );
   await audit(p);
   await p.getByRole("button", { name: "999 views" }).click();
   await expect(p.locator(".shot-receipt")).toContainText("$0.00");
@@ -88,6 +92,10 @@ test("landing, tour, captions and case study work under the deployment path", as
   await expect(p.locator("html")).toHaveAttribute("lang", "fa");
   for (const lang of ["fa", "en"]) {
     if (lang === "en") await p.locator("#lang").click();
+    await expect(p.locator(".live-link")).toHaveAttribute(
+      "href",
+      "https://creatorpulse-ten.vercel.app/demo",
+    );
     const demo = p.locator(".demo-link");
     await expect(demo).toHaveText(
       lang === "fa"

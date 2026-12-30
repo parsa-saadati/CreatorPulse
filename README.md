@@ -4,18 +4,19 @@
 <h1 align="center">CreatorPulse</h1>
 <p align="center">A bilingual workspace for brands and creators to agree on a video fee, review the work and track payment.</p>
 <p align="center">
-  <strong><a href="https://parsa-saadati.github.io/CreatorPulse/demo/">Interactive Demo (browser-based demo, no sign-up required)</a></strong>
+  <strong><a href="https://creatorpulse-ten.vercel.app/demo">Live full-stack demo · No sign-up required</a></strong><br>
+  <a href="https://parsa-saadati.github.io/CreatorPulse/demo/">Interactive Demo (browser-based demo, no sign-up required)</a>
 </p>
 <p align="center">
-  <a href="https://parsa-saadati.github.io/CreatorPulse/">Product overview</a> ·
-  <a href="https://parsa-saadati.github.io/CreatorPulse/demo/">Brand demo</a> ·
-  <a href="https://parsa-saadati.github.io/CreatorPulse/demo/?role=creator">Creator demo</a> ·
+  <a href="https://creatorpulse-ten.vercel.app/">Product overview</a> ·
+  <a href="https://creatorpulse-ten.vercel.app/demo">Brand demo</a> ·
+  <a href="https://creatorpulse-ten.vercel.app/demo?role=creator">Creator demo</a> ·
   <a href="https://parsa-saadati.github.io/CreatorPulse/case/">Engineering case study</a> ·
   <a href="https://parsa-saadati.github.io/CreatorPulse/case/?lang=fa" lang="fa">مطالعهٔ موردی فارسی</a> ·
   <a href="docs/CreatorPulse-fa.txt" lang="fa">معرفی فارسی پروژه</a>
 </p>
 
-[![CreatorPulse landing page showing the Trail kit campaign and its estimated fee of $16.25](docs/screens/overview.png)](https://parsa-saadati.github.io/CreatorPulse/)
+[![CreatorPulse landing page showing the Trail kit campaign and its estimated fee of $16.25](docs/screens/overview.png)](https://creatorpulse-ten.vercel.app/)
 
 <p align="center">
   <a href="https://parsa-saadati.github.io/CreatorPulse/tour/en.mp4">75s product tour</a> ·
@@ -30,15 +31,17 @@ Each **Trail kit** video has 2,500 views. At $10 plus $2.50 per thousand views, 
 
 ### Try it in one minute
 
-1. Open the [brand demo](https://parsa-saadati.github.io/CreatorPulse/demo/) and approve the first **Trail kit** video, **Take A** from **Creator C2A876**. Open the other to see why it stays in review, then close the dialog.
-2. Open **Payouts**, select the new record and mark it paid. **Switch to creator** in the same tab and open **Earnings** to inspect the receipt. The creator workspace belongs to the author of Take A.
-3. Choose **Reset demo**. As a creator, open **Trail kit**, use the sample video and change the views from 2,500 to 999. The estimate drops to zero and the form asks for confirmation before submission.
+1. Open the [live brand workspace](https://creatorpulse-ten.vercel.app/demo) and approve either **Trail kit** video for **$16.25**. Open the other to see why it stays in review.
+2. Open **Payouts**, select the new record and mark it paid. **Switch to creator** and open **Earnings** to inspect the receipt.
+3. Sign out from the account menu and [start a fresh creator demo](https://creatorpulse-ten.vercel.app/demo?role=creator). Open **Trail kit**, use the sample video and change the views from 2,500 to 999. The estimate drops to zero.
 
 | Brand · Review the work | Creator · Check the terms |
 | --- | --- |
-| [![Brand overview, review queue and campaign spend](docs/screens/brand.png)](https://parsa-saadati.github.io/CreatorPulse/demo/) | [![Creator campaign discovery and earnings overview](docs/screens/creator.png)](https://parsa-saadati.github.io/CreatorPulse/demo/?role=creator) |
+| [![Brand overview, review queue and campaign spend](docs/screens/brand.png)](https://creatorpulse-ten.vercel.app/demo) | [![Creator campaign discovery and earnings overview](docs/screens/creator.png)](https://creatorpulse-ten.vercel.app/demo?role=creator) |
 
-The [live demo](https://parsa-saadati.github.io/CreatorPulse/) uses sample data stored in the current tab. Switch languages for English or right-to-left Persian. Reloading keeps your edits when session storage is available. The [Docker edition](#run-the-full-stack) adds authenticated sessions, database persistence and concurrent approvals. View counts are self-reported. Marking a payout paid records an external transfer. No funds move through this app.
+The [Vercel app](https://creatorpulse-ten.vercel.app/) runs Next.js and FastAPI against Neon PostgreSQL. Your demo workspace is shared across tabs in the same browser session and lasts up to eight hours. Use sample data only. The first request may take a few seconds. [Check service status](https://creatorpulse-ten.vercel.app/status) or [try the browser-only version](https://parsa-saadati.github.io/CreatorPulse/demo/) with per-tab storage and a **Reset demo** button.
+
+Both editions support English and Persian. View counts are self-reported. Marking a payout paid records an external transfer. No funds move through this app.
 
 ## What happens when approvals race
 
@@ -57,6 +60,8 @@ In [three controlled runs](docs/concurrency-test/results.json), the [test harnes
 ## Server-side access control
 
 In the full-stack app, FastAPI hashes passwords with Argon2id and validates the session JWT from an HttpOnly cookie. The server checks the user’s role and record ownership in the database so only the campaign’s brand can review submissions or mark payouts as paid, and only the submitting creator can resubmit.
+
+[Vercel deployment notes](docs/deploy.md#vercel) · [API health](https://creatorpulse-ten.vercel.app/api/v1/health)
 
 ## Run the full stack
 
